@@ -1,0 +1,828 @@
+{
+  "name": "Independent forecasts - opening round",
+  "nodes": [
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000001",
+      "name": "Manual forecast",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000002",
+      "name": "Open Questions",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Questions",
+        "columns": {
+          "column": [
+            {
+              "name": "questionId",
+              "type": "string"
+            },
+            {
+              "name": "wording",
+              "type": "string"
+            },
+            {
+              "name": "baseline",
+              "type": "string"
+            },
+            {
+              "name": "resolution",
+              "type": "string"
+            },
+            {
+              "name": "sourceUrl",
+              "type": "string"
+            },
+            {
+              "name": "deadline",
+              "type": "string"
+            },
+            {
+              "name": "frozenAt",
+              "type": "string"
+            },
+            {
+              "name": "family",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000003",
+      "name": "Open Predictions",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Predictions",
+        "columns": {
+          "column": [
+            {
+              "name": "forecastId",
+              "type": "string"
+            },
+            {
+              "name": "roundId",
+              "type": "string"
+            },
+            {
+              "name": "questionId",
+              "type": "string"
+            },
+            {
+              "name": "role",
+              "type": "string"
+            },
+            {
+              "name": "model",
+              "type": "string"
+            },
+            {
+              "name": "asOf",
+              "type": "string"
+            },
+            {
+              "name": "recordedAt",
+              "type": "string"
+            },
+            {
+              "name": "probability",
+              "type": "number"
+            },
+            {
+              "name": "state",
+              "type": "string"
+            },
+            {
+              "name": "reasoning",
+              "type": "string"
+            },
+            {
+              "name": "evidenceIds",
+              "type": "string"
+            },
+            {
+              "name": "opposing",
+              "type": "string"
+            },
+            {
+              "name": "missing",
+              "type": "string"
+            },
+            {
+              "name": "updateConditions",
+              "type": "string"
+            },
+            {
+              "name": "revision",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000004",
+      "name": "Read register",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Questions').first().json.id }}"
+        },
+        "returnAll": true
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000005",
+      "name": "Check frozen register",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const frozen=[{\"questionId\":\"P01\",\"wording\":\"Dec 10 open-weight token share >55.4%\",\"baseline\":\"Dec 7 snapshot 61.333%, above threshold. Dec 6 completed day 64.0415%.\",\"resolution\":\"Use Dec 10 open token share on Vercel as observed at 10 AM ET Dec 11. Strictly above.\",\"sourceUrl\":\"https://vercel.com/ai-gateway/leaderboards/models?group=weights\",\"deadline\":\"2026-12-11T10:00:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"open-weight-share\"},{\"questionId\":\"P02\",\"wording\":\"Dec 10 open-weight token share >59.4%\",\"baseline\":\"Dec 7 61.333%, above threshold. Dec 6 64.0415%.\",\"resolution\":\"Use Dec 10 open token share on Vercel as observed at 10 AM ET Dec 11. Strictly above.\",\"sourceUrl\":\"https://vercel.com/ai-gateway/leaderboards/models?group=weights\",\"deadline\":\"2026-12-11T10:00:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"open-weight-share\"},{\"questionId\":\"P03\",\"wording\":\"Dec 10 open-weight token share >62.7%\",\"baseline\":\"Dec 7 61.333%, below threshold. Dec 6 64.0415%.\",\"resolution\":\"Use Dec 10 open token share on Vercel as observed at 10 AM ET Dec 11. Strictly above.\",\"sourceUrl\":\"https://vercel.com/ai-gateway/leaderboards/models?group=weights\",\"deadline\":\"2026-12-11T10:00:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"open-weight-share\"},{\"questionId\":\"P04\",\"wording\":\"Alibaba ranks first in text-to-video with audio\",\"baseline\":\"No at opening. Wan 3.0 ranked 2nd, behind Utopai X. Both displayed Elo 1172.\",\"resolution\":\"Use published With Audio rank; apply publisher tie-break, then record shared top rank and actual fractional payout separately.\",\"sourceUrl\":\"https://artificialanalysis.ai/video/leaderboard/text-to-video\",\"deadline\":\"2026-12-11T10:00:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P04\"},{\"questionId\":\"P05\",\"wording\":\"OpenAI Dec 11 request share exceeds Dec 6\",\"baseline\":\"14.5067% of requests on Dec 6, all modalities.\",\"resolution\":\"Strictly higher Dec 11 daily all-modality share than the Dec 6 baseline.\",\"sourceUrl\":\"https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-12-06&to=2026-12-06\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P05\"},{\"questionId\":\"P06\",\"wording\":\"Anthropic Dec 11 spending share exceeds Dec 6\",\"baseline\":\"41.1879% of spend on Dec 6, all modalities.\",\"resolution\":\"Strictly higher Dec 11 daily all-modality share than the Dec 6 baseline.\",\"sourceUrl\":\"https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-12-06&to=2026-12-06\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P06\"},{\"questionId\":\"P07\",\"wording\":\"OpenAI releases a new named general-purpose public API model\",\"baseline\":\"0 qualifying releases since opening. GPT-6.2 Astra and Sol were already available Nov 17. The Dec 6 entry covers the Java SDK.\",\"resolution\":\"First documented public API availability of a newly named qualifying model after the register freeze. If source timing is insufficient leave unresolved.\",\"sourceUrl\":\"https://developers.openai.com/api/docs/changelog\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P07\"},{\"questionId\":\"P08\",\"wording\":\"Anthropic releases a new named Claude public API model\",\"baseline\":\"0 since opening. Claude Fable 5.2 was already on the Claude API Nov 9. Mythos 5.2 was announced with restricted access. The Dec 4 entry covers file checks.\",\"resolution\":\"First documented public API availability of a newly named qualifying model after the register freeze. If source timing is insufficient leave unresolved.\",\"sourceUrl\":\"https://platform.claude.com/docs/en/release-notes/overview\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P08\"},{\"questionId\":\"P09\",\"wording\":\"Google releases a new named Gemini public API model\",\"baseline\":\"0 since opening. Gemini 4 Live was already on the Live API Dec 2. The Dec 4 entry covers caching.\",\"resolution\":\"First documented public API availability of a newly named qualifying model after the register freeze. If source timing is insufficient leave unresolved.\",\"sourceUrl\":\"https://aistudio.google.com/docs/changelog\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P09\"},{\"questionId\":\"P10\",\"wording\":\"The set of first-ranked with-audio models changes\",\"baseline\":\"Opening set {Utopai X} (Utopai Studios). The published rank column assigns only Utopai X rank 1.\",\"resolution\":\"Compare the set of published rank-one With Audio models at cutoff to the opening set {Utopai X}.\",\"sourceUrl\":\"https://artificialanalysis.ai/video/leaderboard/text-to-video\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P10\"}];\nconst stored=$input.all().map(i=>i.json).filter(r=>r.questionId);\nconst missing=[];\nfor(const row of frozen){const hits=stored.filter(r=>r.questionId===row.questionId);if(hits.length>1 || hits.some(r=>Object.keys(row).some(k=>r[k]!==row[k])))throw new Error('Frozen register mismatch '+row.questionId);if(!hits.length)missing.push(row);}\nreturn [{json:{missing}}];"
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000006",
+      "name": "Missing questions?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1000,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "missing",
+              "leftValue": "={{ $json.missing.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000007",
+      "name": "Unpack new questions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        -160
+      ],
+      "parameters": {
+        "jsCode": "return $json.missing.map(json=>({json}));"
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000008",
+      "name": "Register questions",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1380,
+        -160
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Questions').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000009",
+      "name": "Verify registered questions",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1600,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Questions').first().json.id }}"
+        },
+        "returnAll": true
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000010",
+      "name": "Read saved forecasts",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1810,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Predictions').first().json.id }}"
+        },
+        "returnAll": true
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000011",
+      "name": "Prepare blinded evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2020,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const frozen=[{\"questionId\":\"P01\",\"wording\":\"Dec 10 open-weight token share >55.4%\",\"baseline\":\"Dec 7 snapshot 61.333%, above threshold. Dec 6 completed day 64.0415%.\",\"resolution\":\"Use Dec 10 open token share on Vercel as observed at 10 AM ET Dec 11. Strictly above.\",\"sourceUrl\":\"https://vercel.com/ai-gateway/leaderboards/models?group=weights\",\"deadline\":\"2026-12-11T10:00:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"open-weight-share\"},{\"questionId\":\"P02\",\"wording\":\"Dec 10 open-weight token share >59.4%\",\"baseline\":\"Dec 7 61.333%, above threshold. Dec 6 64.0415%.\",\"resolution\":\"Use Dec 10 open token share on Vercel as observed at 10 AM ET Dec 11. Strictly above.\",\"sourceUrl\":\"https://vercel.com/ai-gateway/leaderboards/models?group=weights\",\"deadline\":\"2026-12-11T10:00:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"open-weight-share\"},{\"questionId\":\"P03\",\"wording\":\"Dec 10 open-weight token share >62.7%\",\"baseline\":\"Dec 7 61.333%, below threshold. Dec 6 64.0415%.\",\"resolution\":\"Use Dec 10 open token share on Vercel as observed at 10 AM ET Dec 11. Strictly above.\",\"sourceUrl\":\"https://vercel.com/ai-gateway/leaderboards/models?group=weights\",\"deadline\":\"2026-12-11T10:00:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"open-weight-share\"},{\"questionId\":\"P04\",\"wording\":\"Alibaba ranks first in text-to-video with audio\",\"baseline\":\"No at opening. Wan 3.0 ranked 2nd, behind Utopai X. Both displayed Elo 1172.\",\"resolution\":\"Use published With Audio rank; apply publisher tie-break, then record shared top rank and actual fractional payout separately.\",\"sourceUrl\":\"https://artificialanalysis.ai/video/leaderboard/text-to-video\",\"deadline\":\"2026-12-11T10:00:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P04\"},{\"questionId\":\"P05\",\"wording\":\"OpenAI Dec 11 request share exceeds Dec 6\",\"baseline\":\"14.5067% of requests on Dec 6, all modalities.\",\"resolution\":\"Strictly higher Dec 11 daily all-modality share than the Dec 6 baseline.\",\"sourceUrl\":\"https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-12-06&to=2026-12-06\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P05\"},{\"questionId\":\"P06\",\"wording\":\"Anthropic Dec 11 spending share exceeds Dec 6\",\"baseline\":\"41.1879% of spend on Dec 6, all modalities.\",\"resolution\":\"Strictly higher Dec 11 daily all-modality share than the Dec 6 baseline.\",\"sourceUrl\":\"https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-12-06&to=2026-12-06\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P06\"},{\"questionId\":\"P07\",\"wording\":\"OpenAI releases a new named general-purpose public API model\",\"baseline\":\"0 qualifying releases since opening. GPT-6.2 Astra and Sol were already available Nov 17. The Dec 6 entry covers the Java SDK.\",\"resolution\":\"First documented public API availability of a newly named qualifying model after the register freeze. If source timing is insufficient leave unresolved.\",\"sourceUrl\":\"https://developers.openai.com/api/docs/changelog\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P07\"},{\"questionId\":\"P08\",\"wording\":\"Anthropic releases a new named Claude public API model\",\"baseline\":\"0 since opening. Claude Fable 5.2 was already on the Claude API Nov 9. Mythos 5.2 was announced with restricted access. The Dec 4 entry covers file checks.\",\"resolution\":\"First documented public API availability of a newly named qualifying model after the register freeze. If source timing is insufficient leave unresolved.\",\"sourceUrl\":\"https://platform.claude.com/docs/en/release-notes/overview\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P08\"},{\"questionId\":\"P09\",\"wording\":\"Google releases a new named Gemini public API model\",\"baseline\":\"0 since opening. Gemini 4 Live was already on the Live API Dec 2. The Dec 4 entry covers caching.\",\"resolution\":\"First documented public API availability of a newly named qualifying model after the register freeze. If source timing is insufficient leave unresolved.\",\"sourceUrl\":\"https://aistudio.google.com/docs/changelog\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P09\"},{\"questionId\":\"P10\",\"wording\":\"The set of first-ranked with-audio models changes\",\"baseline\":\"Opening set {Utopai X} (Utopai Studios). The published rank column assigns only Utopai X rank 1.\",\"resolution\":\"Compare the set of published rank-one With Audio models at cutoff to the opening set {Utopai X}.\",\"sourceUrl\":\"https://artificialanalysis.ai/video/leaderboard/text-to-video\",\"deadline\":\"2026-12-12T23:59:00-05:00\",\"frozenAt\":\"2026-12-07T22:11:27-05:00\",\"family\":\"P10\"}];\nconst evidence={\"W1\":{\"questions\":[\"P01\",\"P02\",\"P03\"],\"url\":\"https://vercel.com/ai-gateway/leaderboards/models?group=weights\",\"fact\":\"Dec 6 completed share 64.0415%, Dec 7 provisional 61.333%. For 28 trailing historical three-day changes added to the Dec 7 value, counts strictly over 55.4/59.4/62.7 are [23, 19, 10] out of 28. Dates overlap. Historical data are the Dec 7 vintage.\"},\"V1\":{\"questions\":[\"P04\",\"P10\"],\"url\":\"https://artificialanalysis.ai/video/leaderboard/text-to-video\",\"fact\":\"Dec 7 22:05 ET With Audio published ranks: 1 Utopai X (Utopai Studios), Elo 1172, interval 1160-1184, 9161 samples; 2 Wan 3.0 (Alibaba), Elo 1172, interval 1161-1183, 9841 samples; 3 MiniMax H3 (768p), Elo 1163. Intervals are score uncertainty, not transition probabilities. No rank-transition sample in this packet.\"},\"P05H\":{\"questions\":[\"P05\"],\"url\":\"https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-09-01&to=2026-12-06\",\"fact\":\"Dec 6 openai requests share 14.5067%. Last seven daily shares ending Dec 6: [21.9234, 21.6824, 21.9522, 23.2726, 20.3667, 12.0393, 14.5067]. Positive 5-day changes: 16/28 trailing overlapping changes. Median change 0.344 percentage points.\"},\"P06H\":{\"questions\":[\"P06\"],\"url\":\"https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-09-01&to=2026-12-06\",\"fact\":\"Dec 6 anthropic spend share 41.1879%. Last seven daily shares ending Dec 6: [58.8689, 59.4032, 59.0006, 53.5301, 48.0025, 42.9682, 41.1879]. Positive 5-day changes: 15/28 trailing overlapping changes. Median change 0.984 percentage points.\"},\"P07R\":{\"questions\":[\"P07\"],\"url\":\"https://developers.openai.com/api/docs/changelog\",\"fact\":\"GPT-6.2 Astra and Sol launched Nov 17. Nov 24 healthcare configurations and alias snapshot were distinct from a general-purpose launch. Dec 6 Java SDK release. Archived Dec 7 before freeze. No verified post-freeze launch or announcement of an upcoming launch in the packet. Release timing is uncertain.\"},\"P08R\":{\"questions\":[\"P08\"],\"url\":\"https://platform.claude.com/docs/en/release-notes/overview\",\"fact\":\"Fable 5.2 launched Nov 9 on the Claude API. Mythos 5.2 announced with restricted availability. Latest Dec 4 entry concerns file checks. Archived Dec 7 before freeze. No verified post-freeze launch or announcement of an upcoming launch in the packet. Release timing is uncertain.\"},\"P09R\":{\"questions\":[\"P09\"],\"url\":\"https://aistudio.google.com/docs/changelog\",\"fact\":\"Gemini 4 Live released Dec 2. Dec 3 entry covered mid-conversation instructions, Dec 4 caching. Gemini 4 Carbon, Neon and Hydrogen were already documented. Archived Dec 7 before freeze. No verified post-freeze launch or announcement of an upcoming launch in the packet. Release timing is uncertain.\"}};\nconst rows=$('Verify registered questions').all().map(i=>i.json);\nfor(const q of frozen){const m=rows.filter(r=>r.questionId===q.questionId);if(m.length!==1||Object.keys(q).some(k=>m[0][k]!==q[k]))throw new Error('Invalid register '+q.questionId);}\nconst roundId='week1-opening-v1'; const asOf=new Date().toISOString();if(frozen.some(q=>Date.parse(q.deadline)<=Date.parse(asOf)))throw new Error('Opening round closed');\nconst done=$input.all().map(i=>i.json).filter(r=>r.roundId===roundId).map(r=>r.forecastId);\nreturn [{json:{roundId,asOf,done,questions:frozen,evidence}}];"
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000012",
+      "name": "Quantitative packet",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2230,
+        -260
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const {roundId,asOf,done,questions,evidence}=$json;let pending=questions.filter(q=>!done.includes(roundId+'|quantitative|'+q.questionId));if(!pending.length)return [];\nconst prompt=\"Estimate each event independently at asOf, using only this dated evidence. Market prices are hidden. Cover EVERY provided question exactly once, including P10 if present. Return only one JSON object with array forecasts. Each entry must have questionId, probability (number 0..1 or null for abstention), supporting (up to three concise specific arguments), opposing (one strong counterargument), evidenceIds (nonempty array of only supplied IDs applicable to this question), missing (string), updateConditions (string), revision (string, first estimate). Use null if evidence cannot support an estimate. Quantify uncertainty honestly. The three threshold probabilities must be nonincreasing. For releases distinguish public API access from announcements and SDKs. No web browsing or tools. Use the supplied arithmetic and empirical frequencies. State when a base rate is missing.\"+'\\n'+JSON.stringify({asOf,questions:pending,evidence});const request={model:'gpt-6.2-sol',messages:[{role:'user',content:prompt}],response_format:{type:'json_object'}};return [{json:{request,prompt,pending:pending.map(q=>q.questionId),asOf,roundId}}];",
+        "notice": ""
+      }
+    },
+    {
+      "name": "Quantitative analyst",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2440,
+        -260
+      ],
+      "parameters": {
+        "curlImport": "",
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 210000
+        },
+        "infoMessage": ""
+      },
+      "credentials": {
+        "openAiApi": {
+          "name": "OpenAI account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000014",
+      "name": "Validate quantitative",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2650,
+        -260
+      ],
+      "parameters": {
+        "jsCode": "const response=$input.first().json;const txt=response.choices?.[0]?.message?.content ?? response.content?.filter(b=>b.type==='text').map(b=>b.text).join('') ?? response.candidates?.[0]?.content?.parts?.filter(b=>!b.thought).map(b=>b.text).join('');if(!txt)throw new Error('Analyst returned no usable forecast. Check provider response.');\nconst {roundId,asOf,pending}=$('Quantitative packet').first().json;const refs=$('Prepare blinded evidence').first().json.evidence;\nconst payload=JSON.parse(txt.trim().replace(/^\\x60\\x60\\x60(?:json)?\\s*|\\s*\\x60\\x60\\x60$/g,''));let entries=Array.isArray(payload)?payload:payload.forecasts;\nif(!Array.isArray(entries)||entries.length!==pending.length||new Set(entries.map(r=>r.questionId)).size!==pending.length)throw new Error('Incomplete '+ 'quantitative' +' batch');\nfor(const r of entries){if(!pending.includes(r.questionId)||!(r.probability===null||(typeof r.probability==='number'&&r.probability>=0&&r.probability<=1))||!Array.isArray(r.evidenceIds)||!r.evidenceIds.length||r.evidenceIds.some(k=>!refs[k]?.questions.includes(r.questionId)))throw new Error('Invalid forecast '+r.questionId);for(const k of ['supporting','opposing','missing','updateConditions','revision'])if(r[k]==null||!String(r[k]).trim())throw new Error('Missing '+k);}\nconst thresholds=entries.filter(r=>['P01','P02','P03'].includes(r.questionId)&&r.probability!==null).sort((a,b)=>a.questionId.localeCompare(b.questionId));if(thresholds.some((r,i)=>i&&r.probability>thresholds[i-1].probability))throw new Error('Incoherent thresholds');\nreturn entries.map(r=>({json:{forecastId:roundId+'|quantitative|'+r.questionId,roundId,questionId:r.questionId,role:'Quantitative',model:response.model||response.modelVersion||'gpt-6.2-sol',asOf,recordedAt:new Date().toISOString(),probability:r.probability,state:r.probability===null?'abstained':'forecast',reasoning:JSON.stringify(r.supporting),opposing:JSON.stringify(r.opposing),evidenceIds:JSON.stringify(r.evidenceIds),missing:JSON.stringify(r.missing),updateConditions:JSON.stringify(r.updateConditions),revision:JSON.stringify(r.revision)}}));"
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000015",
+      "name": "Append quantitative",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2870,
+        -260
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Predictions').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000016",
+      "name": "Fundamental packet",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2230,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const {roundId,asOf,done,questions,evidence}=$json;let pending=questions.filter(q=>!done.includes(roundId+'|fundamental|'+q.questionId));if(!pending.length)return [];\nconst prompt=\"Estimate each event independently at asOf, using only this dated evidence. Market prices are hidden. Cover EVERY provided question exactly once, including P10 if present. Return only one JSON object with array forecasts. Each entry must have questionId, probability (number 0..1 or null for abstention), supporting (up to three concise specific arguments), opposing (one strong counterargument), evidenceIds (nonempty array of only supplied IDs applicable to this question), missing (string), updateConditions (string), revision (string, first estimate). Use null if evidence cannot support an estimate. Quantify uncertainty honestly. The three threshold probabilities must be nonincreasing. For releases distinguish public API access from announcements and SDKs. No web browsing or tools. Focus on company behavior, releases, distribution, adoption and the quality of corroboration.\"+'\\n'+JSON.stringify({asOf,questions:pending,evidence});const request={model:'claude-haiku-5-5',max_tokens:6500,messages:[{role:'user',content:prompt}]};return [{json:{request,prompt,pending:pending.map(q=>q.questionId),asOf,roundId}}];",
+        "notice": ""
+      }
+    },
+    {
+      "name": "Fundamental analyst",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2440,
+        0
+      ],
+      "parameters": {
+        "curlImport": "",
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 210000
+        },
+        "infoMessage": ""
+      },
+      "credentials": {
+        "anthropicApi": {
+          "name": "Anthropic account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000018",
+      "name": "Validate fundamental",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2650,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const response=$input.first().json;const txt=response.choices?.[0]?.message?.content ?? response.content?.filter(b=>b.type==='text').map(b=>b.text).join('') ?? response.candidates?.[0]?.content?.parts?.filter(b=>!b.thought).map(b=>b.text).join('');if(!txt)throw new Error('Analyst returned no usable forecast. Check provider response.');\nconst {roundId,asOf,pending}=$('Fundamental packet').first().json;const refs=$('Prepare blinded evidence').first().json.evidence;\nconst payload=JSON.parse(txt.trim().replace(/^\\x60\\x60\\x60(?:json)?\\s*|\\s*\\x60\\x60\\x60$/g,''));let entries=Array.isArray(payload)?payload:payload.forecasts;\nif(!Array.isArray(entries)||entries.length!==pending.length||new Set(entries.map(r=>r.questionId)).size!==pending.length)throw new Error('Incomplete '+ 'fundamental' +' batch');\nfor(const r of entries){if(!pending.includes(r.questionId)||!(r.probability===null||(typeof r.probability==='number'&&r.probability>=0&&r.probability<=1))||!Array.isArray(r.evidenceIds)||!r.evidenceIds.length||r.evidenceIds.some(k=>!refs[k]?.questions.includes(r.questionId)))throw new Error('Invalid forecast '+r.questionId);for(const k of ['supporting','opposing','missing','updateConditions','revision'])if(r[k]==null||!String(r[k]).trim())throw new Error('Missing '+k);}\nconst thresholds=entries.filter(r=>['P01','P02','P03'].includes(r.questionId)&&r.probability!==null).sort((a,b)=>a.questionId.localeCompare(b.questionId));if(thresholds.some((r,i)=>i&&r.probability>thresholds[i-1].probability))throw new Error('Incoherent thresholds');\nreturn entries.map(r=>({json:{forecastId:roundId+'|fundamental|'+r.questionId,roundId,questionId:r.questionId,role:'Fundamental',model:response.model||response.modelVersion||'claude-haiku-5-5',asOf,recordedAt:new Date().toISOString(),probability:r.probability,state:r.probability===null?'abstained':'forecast',reasoning:JSON.stringify(r.supporting),opposing:JSON.stringify(r.opposing),evidenceIds:JSON.stringify(r.evidenceIds),missing:JSON.stringify(r.missing),updateConditions:JSON.stringify(r.updateConditions),revision:JSON.stringify(r.revision)}}));",
+        "notice": ""
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000019",
+      "name": "Append fundamental",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2870,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Predictions').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000020",
+      "name": "Critical packet",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2230,
+        260
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const {roundId,asOf,done,questions,evidence}=$json;let pending=questions.filter(q=>!done.includes(roundId+'|critical|'+q.questionId));if(!pending.length)return [];\nconst prompt=\"Estimate each event independently at asOf, using only this dated evidence. Market prices are hidden. Cover EVERY provided question exactly once, including P10 if present. Return only one JSON object with array forecasts. Each entry must have questionId, probability (number 0..1 or null for abstention), supporting (up to three concise specific arguments), opposing (one strong counterargument), evidenceIds (nonempty array of only supplied IDs applicable to this question), missing (string), updateConditions (string), revision (string, first estimate). Use null if evidence cannot support an estimate. Quantify uncertainty honestly. The three threshold probabilities must be nonincreasing. For releases distinguish public API access from announcements and SDKs. No web browsing or tools. Independently stress-test the evidence. Look for selection effects, noisy ranks, partial days and alternative explanations.\"+'\\n'+JSON.stringify({asOf,questions:pending,evidence});const request={contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',maxOutputTokens:10000}};return [{json:{request,prompt,pending:pending.map(q=>q.questionId),asOf,roundId}}];",
+        "notice": ""
+      }
+    },
+    {
+      "name": "Critical analyst",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2440,
+        260
+      ],
+      "parameters": {
+        "curlImport": "",
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 210000
+        },
+        "infoMessage": ""
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000022",
+      "name": "Validate critical",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2650,
+        260
+      ],
+      "parameters": {
+        "jsCode": "const response=$input.first().json;const txt=response.choices?.[0]?.message?.content ?? response.content?.filter(b=>b.type==='text').map(b=>b.text).join('') ?? response.candidates?.[0]?.content?.parts?.filter(b=>!b.thought).map(b=>b.text).join('');if(!txt)throw new Error('Analyst returned no usable forecast. Check provider response.');\nconst {roundId,asOf,pending}=$('Critical packet').first().json;const refs=$('Prepare blinded evidence').first().json.evidence;\nconst payload=JSON.parse(txt.trim().replace(/^\\x60\\x60\\x60(?:json)?\\s*|\\s*\\x60\\x60\\x60$/g,''));let entries=Array.isArray(payload)?payload:payload.forecasts;\nif(!Array.isArray(entries)||entries.length!==pending.length||new Set(entries.map(r=>r.questionId)).size!==pending.length)throw new Error('Incomplete '+ 'critical' +' batch');\nfor(const r of entries){if(!pending.includes(r.questionId)||!(r.probability===null||(typeof r.probability==='number'&&r.probability>=0&&r.probability<=1))||!Array.isArray(r.evidenceIds)||!r.evidenceIds.length||r.evidenceIds.some(k=>!refs[k]?.questions.includes(r.questionId)))throw new Error('Invalid forecast '+r.questionId);for(const k of ['supporting','opposing','missing','updateConditions','revision'])if(r[k]==null||!String(r[k]).trim())throw new Error('Missing '+k);}\nconst thresholds=entries.filter(r=>['P01','P02','P03'].includes(r.questionId)&&r.probability!==null).sort((a,b)=>a.questionId.localeCompare(b.questionId));if(thresholds.some((r,i)=>i&&r.probability>thresholds[i-1].probability))throw new Error('Incoherent thresholds');\nreturn entries.map(r=>({json:{forecastId:roundId+'|critical|'+r.questionId,roundId,questionId:r.questionId,role:'Critical',model:response.model||response.modelVersion||'gemini-3.5-flash-lite',asOf,recordedAt:new Date().toISOString(),probability:r.probability,state:r.probability===null?'abstained':'forecast',reasoning:JSON.stringify(r.supporting),opposing:JSON.stringify(r.opposing),evidenceIds:JSON.stringify(r.evidenceIds),missing:JSON.stringify(r.missing),updateConditions:JSON.stringify(r.updateConditions),revision:JSON.stringify(r.revision)}}));"
+      }
+    },
+    {
+      "id": "05f77c9f-45c0-4ba1-801b-000000000023",
+      "name": "Append critical",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2870,
+        260
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Predictions').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Manual forecast": {
+      "main": [
+        [
+          {
+            "node": "Open Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Questions": {
+      "main": [
+        [
+          {
+            "node": "Open Predictions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Predictions": {
+      "main": [
+        [
+          {
+            "node": "Read register",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read register": {
+      "main": [
+        [
+          {
+            "node": "Check frozen register",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check frozen register": {
+      "main": [
+        [
+          {
+            "node": "Missing questions?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Missing questions?": {
+      "main": [
+        [
+          {
+            "node": "Unpack new questions",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Verify registered questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unpack new questions": {
+      "main": [
+        [
+          {
+            "node": "Register questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Register questions": {
+      "main": [
+        [
+          {
+            "node": "Verify registered questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify registered questions": {
+      "main": [
+        [
+          {
+            "node": "Read saved forecasts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read saved forecasts": {
+      "main": [
+        [
+          {
+            "node": "Prepare blinded evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare blinded evidence": {
+      "main": [
+        [
+          {
+            "node": "Quantitative packet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fundamental packet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Critical packet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quantitative packet": {
+      "main": [
+        [
+          {
+            "node": "Quantitative analyst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quantitative analyst": {
+      "main": [
+        [
+          {
+            "node": "Validate quantitative",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate quantitative": {
+      "main": [
+        [
+          {
+            "node": "Append quantitative",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fundamental packet": {
+      "main": [
+        [
+          {
+            "node": "Fundamental analyst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fundamental analyst": {
+      "main": [
+        [
+          {
+            "node": "Validate fundamental",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate fundamental": {
+      "main": [
+        [
+          {
+            "node": "Append fundamental",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Critical packet": {
+      "main": [
+        [
+          {
+            "node": "Critical analyst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Critical analyst": {
+      "main": [
+        [
+          {
+            "node": "Validate critical",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate critical": {
+      "main": [
+        [
+          {
+            "node": "Append critical",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveManualExecutions": true
+  }
+}

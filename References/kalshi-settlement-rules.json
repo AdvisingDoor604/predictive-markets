@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXOPENSOURCESHARE-26DEC11-T55.4",
+    "retrieved": "2026-12-08T03:18:14.532481+00:00",
+    "ticker": "KXOPENSOURCESHARE-26DEC11-T55.4",
+    "close_time": "2026-12-11T15:00:00Z",
+    "expected_expiration_time": "2026-12-18T16:31:00Z",
+    "rules_primary": "If the Open vs. Closed Token Volume (open weights share) for Dec 10, 2026 is above 55.4%, then the market resolves to Yes.",
+    "rules_secondary": "This event resolves using the Open Weights percentage in Vercel AI Gateway's Open vs. Closed Token Volume chart. At 10:00 AM ET on Dec 11, 2026, Kalshi will use the chart's updated value for Dec 10, 2026. \n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with Vercel. All trademarks, logos, and brand names are the property of their respective owners."
+  },
+  {
+    "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXOPENSOURCESHARE-26DEC11-T59.4",
+    "retrieved": "2026-12-08T03:18:14.532285+00:00",
+    "ticker": "KXOPENSOURCESHARE-26DEC11-T59.4",
+    "close_time": "2026-12-11T15:00:00Z",
+    "expected_expiration_time": "2026-12-18T16:31:00Z",
+    "rules_primary": "If the Open vs. Closed Token Volume (open weights share) for Dec 10, 2026 is above 59.4%, then the market resolves to Yes.",
+    "rules_secondary": "This event resolves using the Open Weights percentage in Vercel AI Gateway's Open vs. Closed Token Volume chart. At 10:00 AM ET on Dec 11, 2026, Kalshi will use the chart's updated value for Dec 10, 2026. \n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with Vercel. All trademarks, logos, and brand names are the property of their respective owners."
+  },
+  {
+    "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXOPENSOURCESHARE-26DEC11-T62.7",
+    "retrieved": "2026-12-08T03:18:14.532024+00:00",
+    "ticker": "KXOPENSOURCESHARE-26DEC11-T62.7",
+    "close_time": "2026-12-11T15:00:00Z",
+    "expected_expiration_time": "2026-12-18T16:31:00Z",
+    "rules_primary": "If the Open vs. Closed Token Volume (open weights share) for Dec 10, 2026 is above 62.7%, then the market resolves to Yes.",
+    "rules_secondary": "This event resolves using the Open Weights percentage in Vercel AI Gateway's Open vs. Closed Token Volume chart. At 10:00 AM ET on Dec 11, 2026, Kalshi will use the chart's updated value for Dec 10, 2026. \n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with Vercel. All trademarks, logos, and brand names are the property of their respective owners."
+  },
+  {
+    "url": "https://external-api.kalshi.com/trade-api/v2/markets/KXVIDEOAI-26DEC11-ALIB",
+    "retrieved": "2026-12-08T03:18:14.528443+00:00",
+    "ticker": "KXVIDEOAI-26DEC11-ALIB",
+    "close_time": "2026-12-11T15:00:00Z",
+    "expected_expiration_time": "2026-12-11T15:00:00Z",
+    "rules_primary": "If Alibaba is the #1 model on Artificial Analysis Text to Video Leaderboard (With Audio) on Dec 11, 2026 at 10:00am ET, then the market resolves to Yes.",
+    "rules_secondary": "Tied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners."
+  }
+]

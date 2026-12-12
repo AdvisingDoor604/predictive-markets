@@ -1,0 +1,376 @@
+{
+  "evaluatedAt": "2026-12-08T04:03:51.368Z",
+  "commonFamilies": [],
+  "commonBrier": {
+    "Quantitative": null,
+    "Fundamental": null,
+    "Critical": null,
+    "Combined": null
+  },
+  "questions": [
+    {
+      "questionId": "P01",
+      "wording": "Dec 10 open-weight token share >55.4%",
+      "family": "open-weight-share",
+      "cutoff": "2026-12-10T15:00:00.000Z",
+      "status": "cutoff ahead",
+      "outcome": null,
+      "evidenceId": null,
+      "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/models?group=weights",
+      "cells": {
+        "Quantitative": {
+          "id": "week1-opening-v1|quantitative|P01",
+          "state": "forecast",
+          "probability": 0.8214,
+          "brier": null
+        },
+        "Fundamental": {
+          "id": "week1-opening-v1|fundamental|P01",
+          "state": "forecast",
+          "probability": 0.78,
+          "brier": null
+        },
+        "Critical": {
+          "id": "week1-opening-v1|critical|P01",
+          "state": "forecast",
+          "probability": 0.82,
+          "brier": null
+        },
+        "Combined": {
+          "members": 3,
+          "probability": 0.8071333333333333,
+          "brier": null
+        }
+      }
+    },
+    {
+      "questionId": "P02",
+      "wording": "Dec 10 open-weight token share >59.4%",
+      "family": "open-weight-share",
+      "cutoff": "2026-12-10T15:00:00.000Z",
+      "status": "cutoff ahead",
+      "outcome": null,
+      "evidenceId": null,
+      "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/models?group=weights",
+      "cells": {
+        "Quantitative": {
+          "id": "week1-opening-v1|quantitative|P02",
+          "state": "forecast",
+          "probability": 0.6786,
+          "brier": null
+        },
+        "Fundamental": {
+          "id": "week1-opening-v1|fundamental|P02",
+          "state": "forecast",
+          "probability": 0.62,
+          "brier": null
+        },
+        "Critical": {
+          "id": "week1-opening-v1|critical|P02",
+          "state": "forecast",
+          "probability": 0.68,
+          "brier": null
+        },
+        "Combined": {
+          "members": 3,
+          "probability": 0.6595333333333334,
+          "brier": null
+        }
+      }
+    },
+    {
+      "questionId": "P03",
+      "wording": "Dec 10 open-weight token share >62.7%",
+      "family": "open-weight-share",
+      "cutoff": "2026-12-10T15:00:00.000Z",
+      "status": "cutoff ahead",
+      "outcome": null,
+      "evidenceId": null,
+      "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/models?group=weights",
+      "cells": {
+        "Quantitative": {
+          "id": "week1-opening-v1|quantitative|P03",
+          "state": "forecast",
+          "probability": 0.3571,
+          "brier": null
+        },
+        "Fundamental": {
+          "id": "week1-opening-v1|fundamental|P03",
+          "state": "forecast",
+          "probability": 0.35,
+          "brier": null
+        },
+        "Critical": {
+          "id": "week1-opening-v1|critical|P03",
+          "state": "forecast",
+          "probability": 0.36,
+          "brier": null
+        },
+        "Combined": {
+          "members": 3,
+          "probability": 0.35569999999999996,
+          "brier": null
+        }
+      }
+    },
+    {
+      "questionId": "P04",
+      "wording": "Alibaba ranks first in text-to-video with audio",
+      "family": "P04",
+      "cutoff": "2026-12-10T15:00:00.000Z",
+      "status": "cutoff ahead",
+      "outcome": null,
+      "evidenceId": null,
+      "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+      "cells": {
+        "Quantitative": {
+          "id": "week1-opening-v1|quantitative|P04",
+          "state": "forecast",
+          "probability": 0.38,
+          "brier": null
+        },
+        "Fundamental": {
+          "id": "week1-opening-v1|fundamental|P04",
+          "state": "forecast",
+          "probability": 0.35,
+          "brier": null
+        },
+        "Critical": {
+          "id": "week1-opening-v1|critical|P04",
+          "state": "forecast",
+          "probability": 0.45,
+          "brier": null
+        },
+        "Combined": {
+          "members": 3,
+          "probability": 0.3933333333333333,
+          "brier": null
+        }
+      }
+    },
+    {
+      "questionId": "P05",
+      "wording": "OpenAI Dec 11 request share exceeds Dec 6",
+      "family": "P05",
+      "cutoff": "2026-12-12T04:59:00.000Z",
+      "status": "cutoff ahead",
+      "outcome": null,
+      "evidenceId": null,
+      "sourceUrl": "https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-12-06&to=2026-12-06",
+      "cells": {
+        "Quantitative": {
+          "id": "week1-opening-v1|quantitative|P05",
+          "state": "forecast",
+          "probability": 0.62,
+          "brier": null
+        },
+        "Fundamental": {
+          "id": "week1-opening-v1|fundamental|P05",
+          "state": "forecast",
+          "probability": 0.6,
+          "brier": null
+        },
+        "Critical": {
+          "id": "week1-opening-v1|critical|P05",
+          "state": "forecast",
+          "probability": 0.57,
+          "brier": null
+        },
+        "Combined": {
+          "members": 3,
+          "probability": 0.5966666666666667,
+          "brier": null
+        }
+      }
+    },
+    {
+      "questionId": "P06",
+      "wording": "Anthropic Dec 11 spending share exceeds Dec 6",
+      "family": "P06",
+      "cutoff": "2026-12-12T04:59:00.000Z",
+      "status": "cutoff ahead",
+      "outcome": null,
+      "evidenceId": null,
+      "sourceUrl": "https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-12-06&to=2026-12-06",
+      "cells": {
+        "Quantitative": {
+          "id": "week1-opening-v1|quantitative|P06",
+          "state": "forecast",
+          "probability": 0.51,
+          "brier": null
+        },
+        "Fundamental": {
+          "id": "week1-opening-v1|fundamental|P06",
+          "state": "forecast",
+          "probability": 0.45,
+          "brier": null
+        },
+        "Critical": {
+          "id": "week1-opening-v1|critical|P06",
+          "state": "forecast",
+          "probability": 0.35,
+          "brier": null
+        },
+        "Combined": {
+          "members": 3,
+          "probability": 0.4366666666666667,
+          "brier": null
+        }
+      }
+    },
+    {
+      "questionId": "P07",
+      "wording": "OpenAI releases a new named general-purpose public API model",
+      "family": "P07",
+      "cutoff": "2026-12-12T04:59:00.000Z",
+      "status": "cutoff ahead",
+      "outcome": null,
+      "evidenceId": null,
+      "sourceUrl": "https://developers.openai.com/api/docs/changelog",
+      "cells": {
+        "Quantitative": {
+          "id": "week1-opening-v1|quantitative|P07",
+          "state": "abstained",
+          "probability": null,
+          "brier": null
+        },
+        "Fundamental": {
+          "id": "week1-opening-v1|fundamental|P07",
+          "state": "forecast",
+          "probability": 0.15,
+          "brier": null
+        },
+        "Critical": {
+          "id": "week1-opening-v1|critical|P07",
+          "state": "forecast",
+          "probability": 0.15,
+          "brier": null
+        },
+        "Combined": {
+          "members": 2,
+          "probability": 0.15,
+          "brier": null
+        }
+      }
+    },
+    {
+      "questionId": "P08",
+      "wording": "Anthropic releases a new named Claude public API model",
+      "family": "P08",
+      "cutoff": "2026-12-12T04:59:00.000Z",
+      "status": "cutoff ahead",
+      "outcome": null,
+      "evidenceId": null,
+      "sourceUrl": "https://platform.claude.com/docs/en/release-notes/overview",
+      "cells": {
+        "Quantitative": {
+          "id": "week1-opening-v1|quantitative|P08",
+          "state": "abstained",
+          "probability": null,
+          "brier": null
+        },
+        "Fundamental": {
+          "id": "week1-opening-v1|fundamental|P08",
+          "state": "forecast",
+          "probability": 0.12,
+          "brier": null
+        },
+        "Critical": {
+          "id": "week1-opening-v1|critical|P08",
+          "state": "forecast",
+          "probability": 0.15,
+          "brier": null
+        },
+        "Combined": {
+          "members": 2,
+          "probability": 0.135,
+          "brier": null
+        }
+      }
+    },
+    {
+      "questionId": "P09",
+      "wording": "Google releases a new named Gemini public API model",
+      "family": "P09",
+      "cutoff": "2026-12-12T04:59:00.000Z",
+      "status": "cutoff ahead",
+      "outcome": null,
+      "evidenceId": null,
+      "sourceUrl": "https://aistudio.google.com/docs/changelog",
+      "cells": {
+        "Quantitative": {
+          "id": "week1-opening-v1|quantitative|P09",
+          "state": "abstained",
+          "probability": null,
+          "brier": null
+        },
+        "Fundamental": {
+          "id": "week1-opening-v1|fundamental|P09",
+          "state": "forecast",
+          "probability": 0.2,
+          "brier": null
+        },
+        "Critical": {
+          "id": "week1-opening-v1|critical|P09",
+          "state": "forecast",
+          "probability": 0.15,
+          "brier": null
+        },
+        "Combined": {
+          "members": 2,
+          "probability": 0.175,
+          "brier": null
+        }
+      }
+    },
+    {
+      "questionId": "P10",
+      "wording": "The set of first-ranked with-audio models changes",
+      "family": "P10",
+      "cutoff": "2026-12-12T04:59:00.000Z",
+      "status": "cutoff ahead",
+      "outcome": null,
+      "evidenceId": null,
+      "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+      "cells": {
+        "Quantitative": {
+          "id": "week1-opening-v1|quantitative|P10",
+          "state": "forecast",
+          "probability": 0.46,
+          "brier": null
+        },
+        "Fundamental": {
+          "id": "week1-opening-v1|fundamental|P10",
+          "state": "forecast",
+          "probability": 0.3,
+          "brier": null
+        },
+        "Critical": {
+          "id": "week1-opening-v1|critical|P10",
+          "state": "forecast",
+          "probability": 0.45,
+          "brier": null
+        },
+        "Combined": {
+          "members": 3,
+          "probability": 0.4033333333333333,
+          "brier": null
+        }
+      }
+    }
+  ],
+  "run": {
+    "environment": "isolated local n8n 2.50.8, copied opening rows",
+    "status": "success",
+    "nodes": {
+      "Manual review": 1,
+      "Open Questions": 1,
+      "Read Questions": 10,
+      "Open Predictions": 1,
+      "Read Predictions": 30,
+      "Open Outcomes": 1,
+      "Read Outcomes": 1,
+      "Score at 24 hours": 1
+    }
+  }
+}

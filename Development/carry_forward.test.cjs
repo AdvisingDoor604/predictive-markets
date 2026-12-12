@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict');
+const {planHour}=require('./carry_forward.cjs');
+const {questions,predictions}=require('../Deliverables/first-forecast-results.json');
+const {evidence}=require('../Deliverables/first-forecast-inputs.json');
+const previous=Object.fromEntries(questions.map(q=>[q.questionId,Object.entries(evidence)
+  .filter(([,e])=>e.questions.includes(q.questionId)).map(([id,e])=>({id,fact:e.fact}))]));
+const decisionPackets=Object.fromEntries(predictions.map(p=>[p.forecastId,previous[p.questionId]]));
+const args={decisionPackets,recordedAt:'2026-12-08T04:00:02.000Z',previous,current:structuredClone(previous),questions,predictions,cycleAt:'2026-12-08T04:00:00.000Z'};
+const {append}=planHour(args);
+assert.equal(append.length,30);
+assert.equal(append.filter(p=>p.probability===null && p.state==='abstained').length,3);
+assert.equal(new Set(append.map(p=>p.forecastId)).size,30);
+assert.equal(planHour({...args,predictions:[...predictions,...append]}).append.length,0);
+args.current.P04[0].fact+=' Synthetic rank change';
+delete args.current.P08;
+const changed=planHour(args);
+assert.equal(changed.append.length,24);
+assert.deepEqual(changed.reanalyze,['P04']);
+assert.deepEqual(changed.unavailable,['P08']);
+assert.equal(planHour({...args,cycleAt:'2026-12-14T04:00:00.000Z',recordedAt:'2026-12-14T04:00:02.000Z'}).append.length,0);
+assert.equal(planHour({...args,decisionPackets:{}}).append.length,0);
+const incomplete={...decisionPackets};
+delete incomplete[predictions.find(p=>p.questionId==='P01' && p.role==='Fundamental').forecastId];
+const isolated=planHour({...args,current:structuredClone(previous),decisionPackets:incomplete});
+assert.equal(isolated.append.length,29);
+assert.deepEqual(isolated.reanalyzeRoles,[{questionId:'P01',role:'Fundamental'}]);
+assert.ok(isolated.append.every(p=>p.asOf===args.recordedAt));
+console.log('Synthetic hourly replay: 30 carry-forwards, 3 abstentions, 0 duplicates; changed and missing packets held out.');

@@ -1,0 +1,158 @@
+{
+  "register": [
+    {
+      "questionId": "P01",
+      "wording": "Dec 10 open-weight token share >55.4%",
+      "baseline": "Dec 7 snapshot 61.333%, above threshold. Dec 6 completed day 64.0415%.",
+      "resolution": "Use Dec 10 open token share on Vercel as observed at 10 AM ET Dec 11. Strictly above.",
+      "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/models?group=weights",
+      "deadline": "2026-12-11T10:00:00-05:00",
+      "frozenAt": "2026-12-07T22:11:27-05:00",
+      "family": "open-weight-share"
+    },
+    {
+      "questionId": "P02",
+      "wording": "Dec 10 open-weight token share >59.4%",
+      "baseline": "Dec 7 61.333%, above threshold. Dec 6 64.0415%.",
+      "resolution": "Use Dec 10 open token share on Vercel as observed at 10 AM ET Dec 11. Strictly above.",
+      "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/models?group=weights",
+      "deadline": "2026-12-11T10:00:00-05:00",
+      "frozenAt": "2026-12-07T22:11:27-05:00",
+      "family": "open-weight-share"
+    },
+    {
+      "questionId": "P03",
+      "wording": "Dec 10 open-weight token share >62.7%",
+      "baseline": "Dec 7 61.333%, below threshold. Dec 6 64.0415%.",
+      "resolution": "Use Dec 10 open token share on Vercel as observed at 10 AM ET Dec 11. Strictly above.",
+      "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/models?group=weights",
+      "deadline": "2026-12-11T10:00:00-05:00",
+      "frozenAt": "2026-12-07T22:11:27-05:00",
+      "family": "open-weight-share"
+    },
+    {
+      "questionId": "P04",
+      "wording": "Alibaba ranks first in text-to-video with audio",
+      "baseline": "No at opening. Wan 3.0 ranked 2nd, behind Utopai X. Both displayed Elo 1172.",
+      "resolution": "Use published With Audio rank; apply publisher tie-break, then record shared top rank and actual fractional payout separately.",
+      "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+      "deadline": "2026-12-11T10:00:00-05:00",
+      "frozenAt": "2026-12-07T22:11:27-05:00",
+      "family": "P04"
+    },
+    {
+      "questionId": "P05",
+      "wording": "OpenAI Dec 11 request share exceeds Dec 6",
+      "baseline": "14.5067% of requests on Dec 6, all modalities.",
+      "resolution": "Strictly higher Dec 11 daily all-modality share than the Dec 6 baseline.",
+      "sourceUrl": "https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-12-06&to=2026-12-06",
+      "deadline": "2026-12-12T23:59:00-05:00",
+      "frozenAt": "2026-12-07T22:11:27-05:00",
+      "family": "P05"
+    },
+    {
+      "questionId": "P06",
+      "wording": "Anthropic Dec 11 spending share exceeds Dec 6",
+      "baseline": "41.1879% of spend on Dec 6, all modalities.",
+      "resolution": "Strictly higher Dec 11 daily all-modality share than the Dec 6 baseline.",
+      "sourceUrl": "https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-12-06&to=2026-12-06",
+      "deadline": "2026-12-12T23:59:00-05:00",
+      "frozenAt": "2026-12-07T22:11:27-05:00",
+      "family": "P06"
+    },
+    {
+      "questionId": "P07",
+      "wording": "OpenAI releases a new named general-purpose public API model",
+      "baseline": "0 qualifying releases since opening. GPT-6.2 Astra and Sol were already available Nov 17. The Dec 6 entry covers the Java SDK.",
+      "resolution": "First documented public API availability of a newly named qualifying model after the register freeze. If source timing is insufficient leave unresolved.",
+      "sourceUrl": "https://developers.openai.com/api/docs/changelog",
+      "deadline": "2026-12-12T23:59:00-05:00",
+      "frozenAt": "2026-12-07T22:11:27-05:00",
+      "family": "P07"
+    },
+    {
+      "questionId": "P08",
+      "wording": "Anthropic releases a new named Claude public API model",
+      "baseline": "0 since opening. Claude Fable 5.2 was already on the Claude API Nov 9. Mythos 5.2 was announced with restricted access. The Dec 4 entry covers file checks.",
+      "resolution": "First documented public API availability of a newly named qualifying model after the register freeze. If source timing is insufficient leave unresolved.",
+      "sourceUrl": "https://platform.claude.com/docs/en/release-notes/overview",
+      "deadline": "2026-12-12T23:59:00-05:00",
+      "frozenAt": "2026-12-07T22:11:27-05:00",
+      "family": "P08"
+    },
+    {
+      "questionId": "P09",
+      "wording": "Google releases a new named Gemini public API model",
+      "baseline": "0 since opening. Gemini 4 Live was already on the Live API Dec 2. The Dec 4 entry covers caching.",
+      "resolution": "First documented public API availability of a newly named qualifying model after the register freeze. If source timing is insufficient leave unresolved.",
+      "sourceUrl": "https://aistudio.google.com/docs/changelog",
+      "deadline": "2026-12-12T23:59:00-05:00",
+      "frozenAt": "2026-12-07T22:11:27-05:00",
+      "family": "P09"
+    },
+    {
+      "questionId": "P10",
+      "wording": "The set of first-ranked with-audio models changes",
+      "baseline": "Opening set {Utopai X} (Utopai Studios). The published rank column assigns only Utopai X rank 1.",
+      "resolution": "Compare the set of published rank-one With Audio models at cutoff to the opening set {Utopai X}.",
+      "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+      "deadline": "2026-12-12T23:59:00-05:00",
+      "frozenAt": "2026-12-07T22:11:27-05:00",
+      "family": "P10"
+    }
+  ],
+  "evidence": {
+    "W1": {
+      "questions": [
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "url": "https://vercel.com/ai-gateway/leaderboards/models?group=weights",
+      "fact": "Dec 6 completed share 64.0415%, Dec 7 provisional 61.333%. For 28 trailing historical three-day changes added to the Dec 7 value, counts strictly over 55.4/59.4/62.7 are [23, 19, 10] out of 28. Dates overlap. Historical data are the Dec 7 vintage."
+    },
+    "V1": {
+      "questions": [
+        "P04",
+        "P10"
+      ],
+      "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+      "fact": "Dec 7 22:05 ET With Audio published ranks: 1 Utopai X (Utopai Studios), Elo 1172, interval 1160-1184, 9161 samples; 2 Wan 3.0 (Alibaba), Elo 1172, interval 1161-1183, 9841 samples; 3 MiniMax H3 (768p), Elo 1163. Intervals are score uncertainty, not transition probabilities. No rank-transition sample in this packet."
+    },
+    "P05H": {
+      "questions": [
+        "P05"
+      ],
+      "url": "https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-09-01&to=2026-12-06",
+      "fact": "Dec 6 openai requests share 14.5067%. Last seven daily shares ending Dec 6: [21.9234, 21.6824, 21.9522, 23.2726, 20.3667, 12.0393, 14.5067]. Positive 5-day changes: 16/28 trailing overlapping changes. Median change 0.344 percentage points."
+    },
+    "P06H": {
+      "questions": [
+        "P06"
+      ],
+      "url": "https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-09-01&to=2026-12-06",
+      "fact": "Dec 6 anthropic spend share 41.1879%. Last seven daily shares ending Dec 6: [58.8689, 59.4032, 59.0006, 53.5301, 48.0025, 42.9682, 41.1879]. Positive 5-day changes: 15/28 trailing overlapping changes. Median change 0.984 percentage points."
+    },
+    "P07R": {
+      "questions": [
+        "P07"
+      ],
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "fact": "GPT-6.2 Astra and Sol launched Nov 17. Nov 24 healthcare configurations and alias snapshot were distinct from a general-purpose launch. Dec 6 Java SDK release. Archived Dec 7 before freeze. No verified post-freeze launch or announcement of an upcoming launch in the packet. Release timing is uncertain."
+    },
+    "P08R": {
+      "questions": [
+        "P08"
+      ],
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "fact": "Fable 5.2 launched Nov 9 on the Claude API. Mythos 5.2 announced with restricted availability. Latest Dec 4 entry concerns file checks. Archived Dec 7 before freeze. No verified post-freeze launch or announcement of an upcoming launch in the packet. Release timing is uncertain."
+    },
+    "P09R": {
+      "questions": [
+        "P09"
+      ],
+      "url": "https://aistudio.google.com/docs/changelog",
+      "fact": "Gemini 4 Live released Dec 2. Dec 3 entry covered mid-conversation instructions, Dec 4 caching. Gemini 4 Carbon, Neon and Hydrogen were already documented. Archived Dec 7 before freeze. No verified post-freeze launch or announcement of an upcoming launch in the packet. Release timing is uncertain."
+    }
+  }
+}

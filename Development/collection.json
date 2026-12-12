@@ -1,0 +1,1146 @@
+{
+  "id": "WeekOneCollection1",
+  "name": "AI intelligence collection",
+  "active": false,
+  "nodes": [
+    {
+      "id": "e4872bd0-3e51-433d-874c-3869cde70000",
+      "name": "Manual run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2520af0a-785e-496d-ae71-fa9d244d84fe",
+      "name": "Open Evidence table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Evidence",
+        "columns": {
+          "column": [
+            {
+              "name": "evidenceId",
+              "type": "string"
+            },
+            {
+              "name": "question",
+              "type": "string"
+            },
+            {
+              "name": "source",
+              "type": "string"
+            },
+            {
+              "name": "url",
+              "type": "string"
+            },
+            {
+              "name": "observed",
+              "type": "string"
+            },
+            {
+              "name": "retrieved",
+              "type": "string"
+            },
+            {
+              "name": "fact",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "e4872bd0-3e51-433d-874c-3869cde70001",
+      "name": "Select sources",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const sources = [\n  { source: 'Vercel', url: 'https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-12-06&to=' + $now.setZone('America/New_York').minus({days:1}).toISODate() },\n  { source: 'Vercel weights', url: 'https://vercel.com/api/ai/v5/gateway-model-leaderboard?groupBy=weightClass&from=2026-12-06&to=' + $now.setZone('America/New_York').toISODate() },\n  { source: 'Kalshi thresholds', url: 'https://external-api.kalshi.com/trade-api/v2/events/KXOPENSOURCESHARE-26DEC11?with_nested_markets=true' },\n  { source: 'Kalshi video', url: 'https://external-api.kalshi.com/trade-api/v2/events/KXVIDEOAI-26DEC11?with_nested_markets=true' }\n];\nreturn sources.map(json => ({json}));"
+      },
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "id": "e4872bd0-3e51-433d-874c-3869cde70002",
+      "name": "Fetch public data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "body",
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "position": [
+        720,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "e4872bd0-3e51-433d-874c-3869cde70003",
+      "name": "Validate and timestamp",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const observations = [];\nconst receipts = [];\nfor (const [i, item] of $input.all().entries()) {\n  const {source,url} = $('Select sources').itemMatching(i).json;\n  const sourceRows = [];\n  const retrieved = new Date().toISOString();\n  function add(question, observed, fact, value) {\n    // Keep one observation per distinct quote each hour and one per daily share revision.\n    const settlementDay = (source === 'Vercel' && observed === '2026-12-11') ||\n      (source === 'Vercel weights' && observed === '2026-12-10');\n    const period = settlementDay ? [observed, retrieved] : source.startsWith('Vercel') ? observed : observed.slice(0, 13);\n    const evidenceId = JSON.stringify([source, question, period, fact, value]);\n    sourceRows.push({evidenceId,question,source,url,observed,retrieved,fact,value:JSON.stringify(value)});\n  }\n  try {\n    if (item.json.statusCode!==200) throw new Error('HTTP '+(item.json.statusCode ?? 'unavailable'));\n    const data = JSON.parse(item.json.body);\n    if (source === 'Vercel') {\n      for (const [question, name, metric] of [['P05','openai','requests'], ['P06','anthropic','spend']]) {\n        const rows = data.rows.filter(row => row.group === 'lab' && row.modality === 'all' && row.name === name && row.metric === metric);\n        if (!rows.some(row => row.date === '2026-12-06')) throw new Error('Missing Dec 6 baseline for ' + question);\n        for (const row of rows) {\n          if (!Number.isFinite(row.share_percent) || row.share_percent < 0 || row.share_percent > 100) throw new Error('Invalid share');\n          add(question, row.date, name + ' ' + metric + ' share (%)', row.share_percent);\n        }\n      }\n    } else if (source === 'Vercel weights') {\n      const rows = data.filter(row => row.metric === 'tokens');\n      if (!rows.some(row => row.day.startsWith('2026-12-06'))) throw new Error('Missing Dec 6 token-volume anchor');\n      for (const row of rows) {\n        const weights = Object.fromEntries(row.chef_values);\n        const open = weights['Open Weights'];\n        const closed = weights['Closed Weights'];\n        if (![open, closed].every(v => Number.isFinite(v) && v >= 0 && v <= 100) || Math.abs(open + closed - 100) > 0.01) throw new Error('Invalid weight-class totals');\n        add('P01-P03', row.day.slice(0, 10), 'Open weight share of token volume (%)', row.day.startsWith('2026-12-10') ? open : Number(open.toFixed(4)));\n      }\n    } else {\n      const questions = source === 'Kalshi video' ? [['P04','ALIB']] : [['P01','T55.4'], ['P02','T59.4'], ['P03','T62.7']];\n      for (const [question, suffix] of questions) {\n        const market = data.event.markets.find(m => m.ticker === data.event.event_ticker + '-' + suffix);\n        if (!market || !market.rules_primary) throw new Error('Missing contract for ' + question);\n        if (![market.yes_bid_dollars,market.yes_ask_dollars].every(v => typeof v === 'string' && v.trim() && Number(v) >= 0 && Number(v) <= 1)) throw new Error('Invalid quote');\n        add(question, retrieved, 'YES bid/ask in USD at retrieval', {ticker:market.ticker,bid:market.yes_bid_dollars,ask:market.yes_ask_dollars,rule:market.rules_primary});\n      }\n    }\n    observations.push(...sourceRows);\n    receipts.push({source,url,observations:sourceRows.length});\n  } catch (error) {\n    receipts.push({source,url,observations:0,error:String(error.message)});\n  }\n}\nreturn [{json:{rows:observations,receipts}}];"
+      },
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "id": "2879deb0-c780-45f6-a29e-ef0894ef2f11",
+      "name": "Keep new observations",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Evidence table').first().json.id }}"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "evidenceId",
+              "condition": "eq",
+              "keyValue": "={{ $json.evidenceId }}"
+            }
+          ]
+        }
+      },
+      "position": [
+        1390,
+        0
+      ]
+    },
+    {
+      "id": "2a054611-0ce9-4440-94ed-39bea2c692e9",
+      "name": "Save evidence",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Evidence table').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "position": [
+        1630,
+        0
+      ]
+    },
+    {
+      "id": "146996ab-325e-517d-b60d-caca063fce4c",
+      "name": "Open Companies",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Companies",
+        "columns": {
+          "column": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "modelFamily",
+              "type": "string"
+            },
+            {
+              "name": "officialSource",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "position": [
+        240,
+        240
+      ]
+    },
+    {
+      "id": "4521a2d8-dff9-5353-a285-275501ae0286",
+      "name": "Week 1 watchlist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const companies = [\n  {\n    \"company\": \"OpenAI\",\n    \"modelFamily\": \"GPT\",\n    \"officialSource\": \"https://developers.openai.com/api/docs/changelog\"\n  },\n  {\n    \"company\": \"Anthropic\",\n    \"modelFamily\": \"Claude\",\n    \"officialSource\": \"https://platform.claude.com/docs/en/release-notes/overview\"\n  },\n  {\n    \"company\": \"Google\",\n    \"modelFamily\": \"Gemini\",\n    \"officialSource\": \"https://aistudio.google.com/docs/changelog\"\n  },\n  {\n    \"company\": \"DeepSeek\",\n    \"modelFamily\": \"DeepSeek\",\n    \"officialSource\": \"https://api-docs.deepseek.com/\"\n  },\n  {\n    \"company\": \"Meta\",\n    \"modelFamily\": \"Llama\",\n    \"officialSource\": \"https://www.llama.com/\"\n  },\n  {\n    \"company\": \"xAI\",\n    \"modelFamily\": \"Grok\",\n    \"officialSource\": \"https://docs.x.ai/\"\n  },\n  {\n    \"company\": \"Alibaba\",\n    \"modelFamily\": \"Qwen and Wan\",\n    \"officialSource\": \"https://qwen.ai/\"\n  },\n  {\n    \"company\": \"ByteDance\",\n    \"modelFamily\": \"Seed\",\n    \"officialSource\": \"https://seed.bytedance.com/en/\"\n  },\n  {\n    \"company\": \"Moonshot AI\",\n    \"modelFamily\": \"Kimi\",\n    \"officialSource\": \"https://platform.moonshot.ai/\"\n  },\n  {\n    \"company\": \"Mistral\",\n    \"modelFamily\": \"Mistral\",\n    \"officialSource\": \"https://docs.mistral.ai/\"\n  },\n  {\n    \"company\": \"Z.AI\",\n    \"modelFamily\": \"GLM\",\n    \"officialSource\": \"https://docs.z.ai/\"\n  },\n  {\n    \"company\": \"Microsoft\",\n    \"modelFamily\": \"Phi\",\n    \"officialSource\": \"https://azure.microsoft.com/en-us/products/phi\"\n  },\n  {\n    \"company\": \"Amazon\",\n    \"modelFamily\": \"Nova\",\n    \"officialSource\": \"https://nova.amazon.com/\"\n  },\n  {\n    \"company\": \"NVIDIA\",\n    \"modelFamily\": \"Nemotron\",\n    \"officialSource\": \"https://developer.nvidia.com/nemotron\"\n  },\n  {\n    \"company\": \"MiniMax\",\n    \"modelFamily\": \"MiniMax\",\n    \"officialSource\": \"https://www.minimax.io/\"\n  }\n];\nreturn companies.map(json => ({json}));"
+      },
+      "position": [
+        480,
+        240
+      ]
+    },
+    {
+      "id": "c345cde1-921e-5dca-a243-0804c12fdd2b",
+      "name": "Find missing companies",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Companies').first().json.id }}"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "company",
+              "condition": "eq",
+              "keyValue": "={{ $json.company }}"
+            }
+          ]
+        }
+      },
+      "position": [
+        720,
+        240
+      ]
+    },
+    {
+      "id": "a2924069-6ddb-55ea-a250-0686b1e0993d",
+      "name": "Register companies",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Companies').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "position": [
+        960,
+        240
+      ]
+    },
+    {
+      "name": "Week 1 schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -240,
+        260
+      ],
+      "id": "b92f10fc-861b-5fbf-b9de-6c60d5c44800",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 * 8-12 12 *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Check Week 1 dates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        260
+      ],
+      "id": "6ce2cb4d-fa37-50cf-8f2c-75b0904e0bb8",
+      "parameters": {
+        "jsCode": "const time = Date.now();\nconst start = Date.parse('2026-12-08T00:00:00-05:00');\nconst end = Date.parse('2026-12-13T00:00:00-05:00');\nreturn time >= start && time < end ? $input.all() : [];"
+      }
+    },
+    {
+      "name": "Context cadence",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "const hour=$now.setZone('America/New_York').hour;\nconst structured=[\n  {source:'OpenRouter usage',url:'https://openrouter.ai/api/v1/datasets/exports/rankings-daily/latest.json'},\n  {source:'Arena dataset',url:'https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset'},\n  {source:'Hugging Face model cards',url:'https://huggingface.co/api/models?sort=createdAt&direction=-1&limit=10'},\n  {source:'GitHub SDK releases',url:'https://api.github.com/repos/openai/openai-python/releases?per_page=5'}\n];\nconst feeds=[\n  {source:'OpenAI News',url:'https://openai.com/news/rss.xml'},\n  {source:'Google AI Blog',url:'https://blog.google/technology/ai/rss/'}\n];\nif(hour%6===0) feeds.push({source:'arXiv cs.AI',url:'https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=5'});\nif(hour%3===0) feeds.push({source:'Ars Technica',url:'https://feeds.arstechnica.com/arstechnica/technology-lab'});\nreturn [{json:{structured,feeds}}];"
+      },
+      "id": "1dcc1db5-8d82-5501-885e-0f3f93d9d0db",
+      "position": [
+        380,
+        450
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Structured context endpoints",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "return $json.structured.map(json=>({json}));"
+      },
+      "id": "3be283f8-7743-52a1-8d08-096542874b5a",
+      "position": [
+        630,
+        340
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Fetch structured context",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "text",
+              "neverError": true,
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "id": "869ac8f9-a1a1-58e1-b213-d0e998ca0dd0",
+      "position": [
+        850,
+        340
+      ],
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Parse structured context",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "const receipts=[];\nconst rows=[];\nfor (const [index,item] of $input.all().entries()) {\n  const {source,url}=$('Structured context endpoints').itemMatching(index).json;\n  const retrieved=new Date().toISOString();\n  const found=[];\n  function add(key,observed,fact,value,link=url) {\n    if (!key || !fact || !Number.isFinite(Date.parse(observed)) || Date.parse(observed)>Date.parse(retrieved)\n        || typeof link!=='string' || !link.startsWith('https://')) throw new Error('Invalid dated source row');\n    found.push({evidenceId:JSON.stringify([source,key]),question:'',observed,retrieved,source,url:link,fact,value:JSON.stringify(value)});\n  }\n  try {\n    if(item.json.statusCode!==200) throw new Error('HTTP '+(item.json.statusCode ?? 'unavailable'));\n    const data=JSON.parse(item.json.body);\n    if(source==='OpenRouter usage') {\n      const latest=data.rows.reduce((day,r)=>r.date>day?r.date:day,'');\n      const daily=data.rows.filter(r=>r.date===latest && Number.isInteger(r.rank)).sort((a,b)=>a.rank-b.rank).slice(0,5);\n      if(daily.length!==5 || daily.some((r,i)=>r.rank!==i+1 || !r.model_permaslug ||\n        !Number.isFinite(r.share_of_daily_tokens) || r.share_of_daily_tokens<0 || r.share_of_daily_tokens>1)) throw new Error('Missing top five dated rankings');\n      const leaders=daily.map(r=>({rank:r.rank,model:r.model_permaslug,share:r.share_of_daily_tokens}));\n      add([latest,leaders],latest,'OpenRouter daily token leaders', {leaders,attribution:data.attribution});\n    } else if(source==='Arena dataset') {\n      const files=data.siblings.filter(s=>s.rfilename.includes('/latest-')).length;\n      if(!/^[a-f0-9]{40}$/.test(data.sha) || !files) throw new Error('Invalid dataset revision response');\n      add(data.sha,data.lastModified,'Arena dataset revision (index metadata)',{revision:data.sha,latestFiles:files},\n        'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/'+data.sha);\n    } else if(source==='Hugging Face model cards') {\n      if(!data.length) throw new Error('Missing model cards');\n      for(const r of data) {\n        if(!/^[\\w.-]+\\/[\\w.-]+$/.test(r.id)) throw new Error('Invalid model ID');\n        add([r.id,r.createdAt],r.createdAt,r.id+' model card published',{id:r.id,task:r.pipeline_tag??null},\n          'https://huggingface.co/'+r.id);\n      }\n    } else {\n      if(!data.length) throw new Error('Missing GitHub releases');\n      for(const r of data) add(r.id,r.published_at,r.name||r.tag_name,{tag:r.tag_name,prerelease:r.prerelease},r.html_url);\n    }\n    rows.push(...found);\n    receipts.push({source,url,observations:found.length});\n  } catch (error) {\n    receipts.push({source,url,observations:0,error:String(error.message)});\n  }\n}\nreturn [{json:{rows,receipts}}];"
+      },
+      "id": "08fe4995-4819-59d7-acf6-242b3bd9bcb9",
+      "position": [
+        1080,
+        340
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Feed endpoints",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "return $json.feeds.map(json=>({json}));"
+      },
+      "id": "375f268a-1b1c-5b83-a470-0b7aac9a077d",
+      "position": [
+        630,
+        540
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Read RSS and Atom",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {}
+      },
+      "id": "5a851931-f4f1-50d3-9d48-9afcef69b31a",
+      "position": [
+        850,
+        540
+      ],
+      "typeVersion": 1.2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Parse headlines",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "const retrieved=new Date().toISOString();\nconst receipts=$('Feed endpoints').all().map(i=>({ ...i.json, observations:0 }));\nconst feeds=new Map(receipts.map(r=>[r.source,{receipt:r,rows:[]}]));\nfor (const [index,item] of $input.all().entries()) {\n  const meta=$('Feed endpoints').itemMatching(index).json;\n  const {receipt,rows}=feeds.get(meta.source);\n  const e=item.json;\n  if (e.error) { receipt.error=String(e.error); continue; }\n  const stamp=e.isoDate ?? e.pubDate ?? e.published;\n  if (!e.title || typeof e.link!=='string' || !/^https?:\\/\\//.test(e.link) ||\n      !Number.isFinite(Date.parse(stamp)) || Date.parse(stamp)>Date.parse(retrieved)) continue;\n  const url=e.link.replace(/^http:\\/\\/arxiv\\.org\\//,'https://arxiv.org/');\n  const observed=new Date(stamp).toISOString();\n  rows.push({evidenceId:JSON.stringify([meta.source,url,observed,e.title]),question:'',source:meta.source,url,observed,retrieved,\n    fact:e.title,value:JSON.stringify({feed:meta.url})});\n}\nconst rows=[];\nfor(const [name,feed] of feeds) {\n  const latest=[...new Map(feed.rows.sort((a,b)=>b.observed.localeCompare(a.observed)).map(r=>[r.evidenceId,r])).values()].slice(0,5);\n  rows.push(...latest);\n  feed.receipt.observations=latest.length;\n  if(!latest.length && !feed.receipt.error) feed.receipt.error='No dated headlines';\n}\nreturn [{json:{rows,receipts}}];"
+      },
+      "id": "a4e7da2d-1fd3-54b1-b797-e10090ec6473",
+      "position": [
+        1080,
+        540
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Anthropic newsroom endpoint",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "return [{json:{url:'https://www.anthropic.com/news'}}];"
+      },
+      "id": "dd67c319-cc65-57ec-8381-c82557779f64",
+      "position": [
+        630,
+        740
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Fetch Anthropic newsroom",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "text",
+              "neverError": true,
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "id": "0d65bce0-329e-59fc-b0c8-8f84ba57715f",
+      "position": [
+        850,
+        740
+      ],
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Extract newsroom entries",
+      "type": "n8n-nodes-base.html",
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "sourceData": "json",
+        "dataPropertyName": "body",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "urls",
+              "cssSelector": "div[role=region][aria-label$=' details'] a:has(> h3)",
+              "returnValue": "attribute",
+              "attribute": "href",
+              "returnArray": true
+            },
+            {
+              "key": "titles",
+              "cssSelector": "div[role=region][aria-label$=' details'] a > h3",
+              "returnValue": "text",
+              "returnArray": true
+            },
+            {
+              "key": "dates",
+              "cssSelector": "div[role=region][aria-label$=' details'] > div:first-child > div:first-child",
+              "returnValue": "text",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9526aa9b-e685-5a71-8c64-9b163a2656c1",
+      "position": [
+        1080,
+        740
+      ],
+      "typeVersion": 1.1,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Parse Anthropic newsroom",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "const source='Anthropic News', url='https://www.anthropic.com/news', retrieved=new Date().toISOString();\nconst receipt={source,url,observations:0};\nconst rows=[];\ntry {\n  const page=$input.first().json;\n  if($('Fetch Anthropic newsroom').first().json.statusCode!==200 || !page.urls?.length ||\n    page.urls.length!==page.titles?.length || page.urls.length!==page.dates?.length) throw new Error('Newsroom layout or response changed');\n  const entries=page.urls.map((path,i)=>{\n    const time=Date.parse(page.dates[i]);\n    if(!/^\\/news\\/[\\w-]+$/.test(path) || !page.titles[i] || !Number.isFinite(time) || time>Date.parse(retrieved)) return null;\n    return {link:url.replace(/\\/news$/,'')+path,date:new Date(time).toISOString().slice(0,10),title:page.titles[i]};\n  }).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date));\n  for(const e of [...new Map(entries.map(e=>[e.link,e])).values()].slice(0,5)) {\n    rows.push({evidenceId:JSON.stringify([source,e.link,e.date,e.title]),question:'',source,url:e.link,\n      observed:e.date,retrieved,fact:e.title,value:JSON.stringify({index:url})});\n  }\n  if(!rows.length) throw new Error('No dated newsroom entries');\n  receipt.observations=rows.length;\n} catch(error) { receipt.error=String(error.message); }\nreturn [{json:{rows,receipts:[receipt]}}];"
+      },
+      "id": "c300fed7-3cff-5472-bd73-aa61d8067e5f",
+      "position": [
+        1310,
+        740
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "LiveBench homepage endpoint",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "return [{json:{url:'https://livebench.ai/'}}];"
+      },
+      "id": "5afaadd3-e0e2-57af-8023-fffdf466a6b7",
+      "position": [
+        630,
+        940
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Fetch LiveBench homepage",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "text",
+              "neverError": true,
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "id": "2f42e824-22a1-5af5-b59e-2bb24e70d3f6",
+      "position": [
+        850,
+        940
+      ],
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Find LiveBench reader",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "const page=$input.first().json;\nconst path=page.body?.match(/<script[^>]+src=\"\\.\\/(static\\/js\\/main\\.[a-f0-9]+\\.js)\"/)?.[1];\nreturn [{json:{url:path && page.statusCode===200?'https://livebench.ai/'+path:'',error:path?'':'Site reader changed'}}];"
+      },
+      "id": "c7522a6a-59ac-57a5-86c5-8ee5fc79e1c0",
+      "position": [
+        1080,
+        940
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Fetch LiveBench reader",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "text",
+              "neverError": true,
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "id": "4118f89e-ad3a-576b-a7c8-c73ce9acb1b9",
+      "position": [
+        1310,
+        940
+      ],
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Find LiveBench rankings",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "const reader=$input.first().json;\nconst main=$('Find LiveBench reader').first().json;\nconst dates=reader.body?.match(/\\[(\"(?:20\\d{6})\"(?:,\"20\\d{6}\")+)\\],\\w+=\"undefined\"!==typeof window/)?.[1];\nconst release=dates?.match(/20\\d{6}/g)?.at(-1);\nreturn [{json:{url:release && reader.statusCode===200?'https://livebench.ai/data/'+release+'/table.csv':'',\n  release,reader:main.url,error:main.error || (release?'':'Published release index changed')}}];"
+      },
+      "id": "efcda642-689c-51b1-93d4-2b9dcce648ed",
+      "position": [
+        1540,
+        940
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Fetch LiveBench rankings",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "text",
+              "neverError": true,
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "id": "44e82720-cbb4-5fb6-9df6-04869e5a052c",
+      "position": [
+        1770,
+        940
+      ],
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Parse LiveBench rankings",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "const source='LiveBench', retrieved=new Date().toISOString();\nconst {url,release,reader,error}=$('Find LiveBench rankings').first().json;\nconst receipt={source,url:url || 'https://livebench.ai/',observations:0};\nconst rows=[];\ntry {\n  if(error) throw new Error(error);\n  const page=$input.first().json;\n  if(page.statusCode!==200) throw new Error('HTTP '+(page.statusCode ?? 'unavailable'));\n  const [header,...lines]=page.body.trim().split(/\\r?\\n/);\n  const columns=header.split(',');\n  const coding=columns.indexOf('coding'), model=columns.indexOf('model');\n  if(coding<0 || model<0 || lines.length<5) throw new Error('Rankings CSV schema changed');\n  const models=lines.map(line=>line.split(',')).filter(r=>r.length===columns.length && /^[\\w .:/-]+$/.test(r[model])\n    && /^\\d+(?:\\.\\d+)?$/.test(r[coding]) && Number(r[coding])<=100)\n    .map(r=>({model:r[model],coding:Number(r[coding])})).sort((a,b)=>b.coding-a.coding || a.model.localeCompare(b.model)).slice(0,5);\n  const date=release.replace(/^(....)(..)(..)$/,'$1-$2-$3');\n  if(models.length!==5 || !Number.isFinite(Date.parse(date)) || date>retrieved.slice(0,10)) throw new Error('Invalid dated coding rankings');\n  rows.push({evidenceId:JSON.stringify([source,date,models]),question:'',source,url,observed:date,retrieved,\n    fact:'LiveBench published coding scores',value:JSON.stringify({models,reader})});\n  receipt.observations=1;\n} catch(e) { receipt.error=String(e.message); }\nreturn [{json:{rows,receipts:[receipt]}}];"
+      },
+      "id": "37105da8-ab25-5546-bd75-df2adfe9227e",
+      "position": [
+        2000,
+        940
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Join context sources",
+      "type": "n8n-nodes-base.merge",
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 4
+      },
+      "id": "94c8f912-1b0f-5970-8804-d788ac1d87b1",
+      "position": [
+        2220,
+        570
+      ],
+      "typeVersion": 3.2
+    },
+    {
+      "name": "Context collection report",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "const parts=$input.all().map(i=>i.json);\nconst receipts=parts.flatMap(p=>p.receipts);\nconst rows=[...new Map(parts.flatMap(p=>p.rows).map(e=>[e.evidenceId,e])).values()];\nreturn [{json:{rows,receipts,observations:rows.length}}];"
+      },
+      "id": "e1ebdabd-794c-513b-afc6-e8a069329fdb",
+      "position": [
+        2440,
+        570
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Context evidence rows",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "return $json.rows.map(json=>({json}));"
+      },
+      "id": "58a121e9-835e-51a6-8d15-ba69297b0cd2",
+      "position": [
+        2650,
+        570
+      ],
+      "typeVersion": 2
+    },
+    {
+      "name": "Keep new context observations",
+      "type": "n8n-nodes-base.dataTable",
+      "parameters": {
+        "resource": "row",
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Evidence table').first().json.id }}"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "evidenceId",
+              "condition": "eq",
+              "keyValue": "={{ $json.evidenceId }}"
+            }
+          ]
+        }
+      },
+      "id": "0823eab1-96f0-5cbb-997d-593e0a1a05d8",
+      "position": [
+        2860,
+        570
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "name": "Save context evidence",
+      "type": "n8n-nodes-base.dataTable",
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Evidence table').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "d964043e-fae6-5d68-ba41-ecb5ad6f20c8",
+      "position": [
+        3070,
+        570
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "name": "Core evidence rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "49a724bd-c356-5a74-b883-f77bcece5a69",
+      "position": [
+        1125,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $json.rows.map(json=>({json}));"
+      }
+    }
+  ],
+  "connections": {
+    "Manual run": {
+      "main": [
+        [
+          {
+            "node": "Open Evidence table",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Open Companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Evidence table": {
+      "main": [
+        [
+          {
+            "node": "Select sources",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Context cadence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select sources": {
+      "main": [
+        [
+          {
+            "node": "Fetch public data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch public data": {
+      "main": [
+        [
+          {
+            "node": "Validate and timestamp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and timestamp": {
+      "main": [
+        [
+          {
+            "node": "Core evidence rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep new observations": {
+      "main": [
+        [
+          {
+            "node": "Save evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Companies": {
+      "main": [
+        [
+          {
+            "node": "Week 1 watchlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Week 1 watchlist": {
+      "main": [
+        [
+          {
+            "node": "Find missing companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find missing companies": {
+      "main": [
+        [
+          {
+            "node": "Register companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Week 1 schedule": {
+      "main": [
+        [
+          {
+            "node": "Check Week 1 dates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Week 1 dates": {
+      "main": [
+        [
+          {
+            "node": "Open Evidence table",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Open Companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Context cadence": {
+      "main": [
+        [
+          {
+            "node": "Structured context endpoints",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Feed endpoints",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Anthropic newsroom endpoint",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "LiveBench homepage endpoint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured context endpoints": {
+      "main": [
+        [
+          {
+            "node": "Fetch structured context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch structured context": {
+      "main": [
+        [
+          {
+            "node": "Parse structured context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse structured context": {
+      "main": [
+        [
+          {
+            "node": "Join context sources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Feed endpoints": {
+      "main": [
+        [
+          {
+            "node": "Read RSS and Atom",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read RSS and Atom": {
+      "main": [
+        [
+          {
+            "node": "Parse headlines",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse headlines": {
+      "main": [
+        [
+          {
+            "node": "Join context sources",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Anthropic newsroom endpoint": {
+      "main": [
+        [
+          {
+            "node": "Fetch Anthropic newsroom",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Anthropic newsroom": {
+      "main": [
+        [
+          {
+            "node": "Extract newsroom entries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract newsroom entries": {
+      "main": [
+        [
+          {
+            "node": "Parse Anthropic newsroom",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Anthropic newsroom": {
+      "main": [
+        [
+          {
+            "node": "Join context sources",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "LiveBench homepage endpoint": {
+      "main": [
+        [
+          {
+            "node": "Fetch LiveBench homepage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch LiveBench homepage": {
+      "main": [
+        [
+          {
+            "node": "Find LiveBench reader",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find LiveBench reader": {
+      "main": [
+        [
+          {
+            "node": "Fetch LiveBench reader",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch LiveBench reader": {
+      "main": [
+        [
+          {
+            "node": "Find LiveBench rankings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find LiveBench rankings": {
+      "main": [
+        [
+          {
+            "node": "Fetch LiveBench rankings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch LiveBench rankings": {
+      "main": [
+        [
+          {
+            "node": "Parse LiveBench rankings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse LiveBench rankings": {
+      "main": [
+        [
+          {
+            "node": "Join context sources",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Join context sources": {
+      "main": [
+        [
+          {
+            "node": "Context collection report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Context collection report": {
+      "main": [
+        [
+          {
+            "node": "Context evidence rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Context evidence rows": {
+      "main": [
+        [
+          {
+            "node": "Keep new context observations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep new context observations": {
+      "main": [
+        [
+          {
+            "node": "Save context evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Core evidence rows": {
+      "main": [
+        [
+          {
+            "node": "Keep new observations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveManualExecutions": true
+  }
+}

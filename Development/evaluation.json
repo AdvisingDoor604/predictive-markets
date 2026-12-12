@@ -1,0 +1,686 @@
+{
+  "name": "Week 1 - resolution review",
+  "nodes": [
+    {
+      "name": "Manual review",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "id": "17d8bebd-18dc-5d7a-87b6-b6222a7125f1",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Open Questions",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "id": "b1fddae1-ad89-5753-9729-45a9b0c6f999",
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Questions",
+        "columns": {
+          "column": [
+            {
+              "name": "questionId",
+              "type": "string"
+            },
+            {
+              "name": "wording",
+              "type": "string"
+            },
+            {
+              "name": "baseline",
+              "type": "string"
+            },
+            {
+              "name": "resolution",
+              "type": "string"
+            },
+            {
+              "name": "sourceUrl",
+              "type": "string"
+            },
+            {
+              "name": "deadline",
+              "type": "string"
+            },
+            {
+              "name": "frozenAt",
+              "type": "string"
+            },
+            {
+              "name": "family",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "name": "Read Questions",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "id": "d97e0387-8f00-5db9-bfca-e80582ac31b7",
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "returnAll": true,
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Questions').first().json.id }}"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "name": "Open Predictions",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "id": "66b8ba86-bca7-5fd5-b010-d4102fafe18a",
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Predictions",
+        "columns": {
+          "column": [
+            {
+              "name": "forecastId",
+              "type": "string"
+            },
+            {
+              "name": "roundId",
+              "type": "string"
+            },
+            {
+              "name": "questionId",
+              "type": "string"
+            },
+            {
+              "name": "role",
+              "type": "string"
+            },
+            {
+              "name": "model",
+              "type": "string"
+            },
+            {
+              "name": "asOf",
+              "type": "string"
+            },
+            {
+              "name": "recordedAt",
+              "type": "string"
+            },
+            {
+              "name": "probability",
+              "type": "number"
+            },
+            {
+              "name": "state",
+              "type": "string"
+            },
+            {
+              "name": "reasoning",
+              "type": "string"
+            },
+            {
+              "name": "evidenceIds",
+              "type": "string"
+            },
+            {
+              "name": "opposing",
+              "type": "string"
+            },
+            {
+              "name": "missing",
+              "type": "string"
+            },
+            {
+              "name": "updateConditions",
+              "type": "string"
+            },
+            {
+              "name": "revision",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "name": "Read Predictions",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "id": "65700aa1-51ea-5cb0-a321-f68906ece896",
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "returnAll": true,
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Predictions').first().json.id }}"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "name": "Open Evidence",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "id": "ff63bd99-4dce-5fe2-bd3b-35efbf0d35f8",
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Evidence",
+        "columns": {
+          "column": [
+            {
+              "name": "evidenceId",
+              "type": "string"
+            },
+            {
+              "name": "question",
+              "type": "string"
+            },
+            {
+              "name": "source",
+              "type": "string"
+            },
+            {
+              "name": "url",
+              "type": "string"
+            },
+            {
+              "name": "observed",
+              "type": "string"
+            },
+            {
+              "name": "retrieved",
+              "type": "string"
+            },
+            {
+              "name": "fact",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "name": "Read Evidence",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "id": "d3f0b106-1eac-5a61-b94f-d69e21c06b9a",
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "returnAll": true,
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Evidence').first().json.id }}"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "name": "Open Outcomes",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "id": "657218be-d708-5af3-9157-9ea49232224b",
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Outcomes",
+        "columns": {
+          "column": [
+            {
+              "name": "questionId",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "actual",
+              "type": "number"
+            },
+            {
+              "name": "verifiedAt",
+              "type": "string"
+            },
+            {
+              "name": "sourceUrl",
+              "type": "string"
+            },
+            {
+              "name": "evidenceId",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "name": "Read Outcomes",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "id": "c9e9a701-716e-547a-bdf5-75e2025f0c4a",
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "returnAll": true,
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Outcomes').first().json.id }}"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "name": "Score at 24 hours",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "d81a1f8c-0896-5854-87a7-2201448f7b05",
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "jsCode": "'use strict';\n\nfunction instant(value) {\n  if (typeof value !== 'string' || !/(Z|[+-]\\d\\d:\\d\\d)$/.test(value) || !Number.isFinite(Date.parse(value))) {\n    throw new Error('Expected a timestamp with a timezone: ' + value);\n  }\n  return Date.parse(value);\n}\n\nfunction sourceMatches(question, url) {\n  const origin = /^https:\\/\\/([a-z0-9.-]+)\\//;\n  const host = origin.exec(url)?.[1];\n  return Boolean(host && (host === origin.exec(question.sourceUrl)?.[1]\n    || (question.questionId === 'P04' && host === 'external-api.kalshi.com')));\n}\n\nconst labRules = {\n  P05: {fact:'openai requests share (%)', baseline:14.5067},\n  P06: {fact:'anthropic spend share (%)', baseline:41.1879},\n};\n\n// A single reviewed chart value settles the three nested questions.\nfunction reviewedActual(q, record) {\n  const attestation = JSON.parse(record.value);\n  if (record.question !== 'P01-P03') return attestation.actual;\n  const strikes = {P01:554n, P02:594n, P03:627n};\n  const raw = attestation.openSharePercent;\n  if (!Object.hasOwn(strikes,q.questionId) || attestation.sourceDay !== '2026-12-10' ||\n      typeof raw !== 'string' || !/^(0|[1-9]\\d{0,2})(\\.\\d{1,40})?$/.test(raw)) {\n    throw new Error('Invalid reviewed threshold measurement');\n  }\n  const [whole,fraction=''] = raw.split('.');\n  const scale = 10n ** BigInt(fraction.length);\n  const value = BigInt(whole + fraction);\n  if (value > 100n*scale) throw new Error('Reviewed share exceeds 100%');\n  return Number(10n*value > strikes[q.questionId]*scale);\n}\n\n// Collector URLs are generated in this exact form. Both date parameters are validated.\nfunction labObservation(row, id, day) {\n  const rule = labRules[id];\n  const match = /^https:\\/\\/vercel\\.com\\/api\\/ai\\/leaderboard-export\\?dataset=labs&from=(\\d{4}-\\d{2}-\\d{2})&to=(\\d{4}-\\d{2}-\\d{2})$/.exec(row.url);\n  if (row.question !== id || row.source !== 'Vercel' || row.fact !== rule.fact ||\n      row.observed !== day || !match || day < match[1] || day > match[2]) return null;\n  const value = JSON.parse(row.value);\n  if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error('Invalid share for '+id);\n  const identity = JSON.parse(row.evidenceId);\n  if (day === '2026-12-11' && !Array.isArray(identity[2])) return null;\n  const period = Array.isArray(identity[2]) ? [day,row.retrieved] : day;\n  if (JSON.stringify([row.source,id,period,rule.fact,value]) !== row.evidenceId) {\n    throw new Error('Share differs from its saved evidence identity for '+id);\n  }\n  return {row,value,time:instant(row.retrieved)};\n}\n\nfunction resolveLab(q, evidence, now) {\n  const rule = labRules[q.questionId];\n  if (!rule || now < instant(q.deadline)) return null;\n  const observations = day => evidence.map(row => labObservation(row,q.questionId,day)).filter(Boolean);\n  const anchor = observations('2026-12-06').find(x => x.value === rule.baseline && x.time <= instant(q.frozenAt));\n  if (!anchor) return null;\n  const eligible = observations('2026-12-11').filter(x => x.time >= instant('2026-12-12T00:00:00-05:00')\n      && x.time <= instant(q.deadline)).sort((a,b) => b.time-a.time);\n  if (!eligible.length) return null;\n  const latest = eligible[0];\n  if (eligible.some(x => x.time === latest.time && x.value !== latest.value)) throw new Error('Ambiguous closing share for '+q.questionId);\n  return {questionId:q.questionId, actual:Number(latest.value > anchor.value), status:'verified',\n    verifiedAt:new Date(now).toISOString(), resolutionDeadline:q.deadline, sourceUrl:latest.row.url, evidenceId:latest.row.evidenceId,\n    baselineEvidenceId:anchor.row.evidenceId, observedShare:latest.value, baselineShare:anchor.value,\n    retrieved:latest.row.retrieved};\n}\n\nfunction evaluate(questions, predictions, outcomes, now, evidence = []) {\n  const roles = ['Quantitative', 'Fundamental', 'Critical'];\n  const ids = questions.map(q => q.questionId).sort().join(',');\n  if (ids !== 'P01,P02,P03,P04,P05,P06,P07,P08,P09,P10') throw new Error('Incomplete or duplicate Week 1 register');\n  const report = [];\n  const evaluatedAt = instant(now);\n  for (const q of questions) {\n    const deadline = instant(q.deadline);\n    const cutoff = deadline - 86400000;\n    const settled = outcomes.filter(o => o.questionId === q.questionId && o.status === 'verified'\n      && instant(o.verifiedAt) <= evaluatedAt);\n    if (settled.length > 1) throw new Error('Conflicting resolutions for ' + q.questionId);\n    const manual = settled[0];\n    if (manual) {\n      if (instant(manual.verifiedAt) < deadline) throw new Error('Verified before deadline for '+q.questionId);\n      const proof = evidence.filter(e => e.evidenceId === manual.evidenceId);\n      const linked = proof[0];\n      const covers = linked && (linked.question === q.questionId ||\n        (linked.question === 'P01-P03' && ['P01','P02','P03'].includes(q.questionId)));\n      if (proof.length !== 1 || !covers || linked.url !== manual.sourceUrl || !linked.fact ||\n          instant(linked.retrieved) > instant(manual.verifiedAt)) throw new Error('Invalid verified evidence for '+q.questionId);\n    }\n    if (manual && !labRules[q.questionId]) {\n      const record = evidence.find(e => e.evidenceId === manual.evidenceId);\n      const officialVideoMarket = 'https://external-api.kalshi.com/trade-api/v2/markets/KXVIDEOAI-26DEC11-ALIB';\n      const correctPage = record.url === q.sourceUrl || (q.questionId === 'P04' && record.url === officialVideoMarket);\n      if (!correctPage || record.source !== 'Reviewed settlement' || instant(record.observed) !== deadline ||\n          instant(record.retrieved) < deadline) {\n        throw new Error('Invalid verified settlement source or observation time for '+q.questionId);\n      }\n      const attestation = JSON.parse(record.value);\n      if (reviewedActual(q, record) !== manual.actual || !attestation.extract?.trim()) {\n        throw new Error('Invalid verified settlement extract for '+q.questionId);\n      }\n    }\n    const derived = resolveLab(q,evidence,evaluatedAt);\n    if (manual && labRules[q.questionId] && (!derived || derived.actual !== manual.actual ||\n        derived.evidenceId !== manual.evidenceId)) throw new Error('Manual lab outcome conflicts with dated evidence');\n    if (derived && manual) derived.verifiedAt = manual.verifiedAt;\n    const outcome = derived ?? manual;\n    if (outcome && (instant(outcome.verifiedAt) < deadline || ![0, 1].includes(outcome.actual)\n        || !outcome.evidenceId || !outcome.sourceUrl || !sourceMatches(q, outcome.sourceUrl))) {\n      throw new Error('Invalid verified resolution for ' + q.questionId);\n    }\n    const cells = {};\n    for (const role of roles) {\n      const eligible = predictions.filter(p => p.questionId === q.questionId && p.role === role)\n        .map(p => ({p, available: Math.max(instant(p.asOf), instant(p.recordedAt), instant(p.createdAt))}))\n        .filter(x => x.available <= Math.min(evaluatedAt, cutoff) && instant(x.p.asOf) >= instant(q.frozenAt))\n        .sort((a,b) => instant(b.p.asOf) - instant(a.p.asOf) || b.available - a.available);\n      if (eligible.length > 1 && eligible[0].available === eligible[1].available\n          && instant(eligible[0].p.asOf) === instant(eligible[1].p.asOf)) throw new Error('Ambiguous forecast revision');\n      const p = eligible[0]?.p;\n      const probability = p?.probability ?? null;\n      if (p && (p.state === 'abstained' ? probability !== null :\n          !['forecast', 'carried-forward'].includes(p.state) || !Number.isFinite(probability) || probability < 0 || probability > 1)) {\n        throw new Error('Invalid prediction ' + p.forecastId);\n      }\n      cells[role] = {id:p?.forecastId ?? null, state:p?.state ?? 'missing', probability};\n    }\n    const available = roles.map(r => cells[r].probability).filter(p => p !== null);\n    cells.Combined = {members:available.length, probability:available.length ? available.reduce((a,b) => a+b,0)/available.length : null};\n    const status = evaluatedAt < cutoff ? 'cutoff ahead' : evaluatedAt < deadline ? 'awaiting deadline' : outcome ? 'verified' : 'unresolved';\n    for (const cell of Object.values(cells)) {\n      cell.brier = status === 'verified' && cell.probability !== null ? (cell.probability - outcome.actual) ** 2 : null;\n    }\n    report.push({questionId:q.questionId, wording:q.wording, family:q.family, cutoff:new Date(cutoff).toISOString(),\n      resolutionDetail:derived ?? null, status, outcome:outcome?.actual ?? null, evidenceId:outcome?.evidenceId ?? null, sourceUrl:outcome?.sourceUrl ?? q.sourceUrl, cells});\n  }\n  const thresholds = ['P01','P02','P03'].map(id => report.find(row => row.questionId === id));\n  const resolvedThresholds = thresholds.filter(row => row.status === 'verified');\n  if (resolvedThresholds.some((row,i) => i > 0 && row.outcome > resolvedThresholds[i-1].outcome)) {\n    throw new Error('Contradictory nested threshold outcomes');\n  }\n  // Each method must score every member of a family before it enters the comparison.\n  const groups = new Map();\n  for (const row of report) groups.set(row.family, [...(groups.get(row.family) ?? []), row]);\n  const common = [...groups].filter(([,rows]) => rows.every(row => roles.every(r => row.cells[r].brier !== null)));\n  const mean = xs => xs.length ? xs.reduce((a,b) => a+b,0)/xs.length : null;\n  const commonBrier = Object.fromEntries([...roles,'Combined'].map(role =>\n    [role,mean(common.map(([,rows]) => mean(rows.map(row => row.cells[role].brier))))]));\n  return {evaluatedAt:now, commonFamilies:common.map(([family]) => family), commonBrier, questions:report};\n}\n\n\nconst rows = name => $(name).all().map(item => item.json).filter(row => row.questionId);\nconst questions = rows('Read Questions'), saved = rows('Read Outcomes');\nconst evidence = $('Read Evidence').all().map(item => item.json).filter(e => e.evidenceId);\nconst now = new Date().toISOString();\nconst candidates = [];\nfor (const q of questions) {\n  if (instant(now) < instant(q.deadline) || labRules[q.questionId]) continue;\n  const reviews = evidence.filter(e => e.source === 'Reviewed settlement' && (e.question === q.questionId ||\n    (e.question === 'P01-P03' && ['P01','P02','P03'].includes(q.questionId)))\n    && instant(e.observed) === instant(q.deadline) && instant(e.retrieved) <= instant(now));\n  if (reviews.length > 1) throw new Error('Ambiguous settlement extracts for '+q.questionId);\n  if (reviews.length) {\n    const e = reviews[0];\n    const prior = saved.find(o => o.questionId === q.questionId && o.status === 'verified');\n    if (prior && prior.evidenceId !== e.evidenceId) throw new Error('Changed settlement evidence for '+q.questionId);\n    if (!prior) candidates.push({questionId:q.questionId, status:'verified', actual:reviewedActual(q,e),\n      verifiedAt:now, sourceUrl:e.url, evidenceId:e.evidenceId});\n  }\n}\nconst result = evaluate(questions, rows('Read Predictions'), [...saved,...candidates], now, evidence);\nconst pending = [];\nfor (const r of result.questions.filter(r => r.status === 'verified')) {\n  const existing = saved.filter(o => o.questionId === r.questionId && o.status === 'verified');\n  if (existing.length > 1 || existing.some(o => o.evidenceId !== r.evidenceId || o.actual !== r.outcome ||\n      instant(o.verifiedAt) > instant(now))) throw new Error('Conflicting stored outcome for '+r.questionId);\n  if (!existing.length) pending.push({questionId:r.questionId, status:'verified', actual:r.outcome, verifiedAt:now,\n    sourceUrl:r.sourceUrl, evidenceId:r.evidenceId});\n}\nreturn [{json:{result,pending}}];\n"
+      }
+    },
+    {
+      "name": "Any new outcomes?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "id": "6fe2560a-94d7-5166-b8ac-959229e615b3",
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.pending.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "name": "New verified outcomes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "05ff43de-2f28-52bd-8688-4809f685dd5d",
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $json.pending.map(json=>({json}));"
+      }
+    },
+    {
+      "name": "Insert verified outcomes",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "id": "ce33832f-160c-5761-b3f3-a98af2db4ae7",
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Outcomes').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Read saved outcomes",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "id": "b81a8987-52a8-5ad6-9109-8633a56fd938",
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "returnAll": true,
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open Outcomes').first().json.id }}"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "name": "Verify saved outcomes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "c5b66ac6-6df7-58b7-acb2-2d11436cd56c",
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "jsCode": "\nconst {result,pending}=$('Score at 24 hours').first().json;\nconst saved=$input.all().map(i=>i.json).filter(o=>o.status==='verified');\nfor (const row of result.questions.filter(r=>r.status==='verified')) {\n  const matches=saved.filter(o=>o.questionId===row.questionId);\n  const o=matches[0];\n  const expected=pending.find(p=>p.questionId===row.questionId) ??\n    $('Read Outcomes').all().map(i=>i.json).find(p=>p.questionId===row.questionId && p.status==='verified');\n  if(matches.length!==1 || o.actual!==row.outcome || o.sourceUrl!==row.sourceUrl ||\n     o.evidenceId!==row.evidenceId || o.verifiedAt!==expected.verifiedAt) throw new Error('Outcome readback failed for '+row.questionId);\n}\nreturn [{json:{...result,insertedOutcomes:pending.length,storedVerifiedOutcomes:saved.length}}];\n"
+      }
+    },
+    {
+      "name": "Week 1 schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -240,
+        260
+      ],
+      "id": "d5989535-e6ab-539d-82ae-06f6ff8fff4a",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 5 10 11 12 *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 5 0 13 12 *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Check Week 1 dates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        260
+      ],
+      "id": "e60d7b92-3dcf-55f0-9808-82ec41614b16",
+      "parameters": {
+        "jsCode": "const time = Date.now();\nconst start = Date.parse('2026-12-08T00:00:00-05:00');\nconst end = Date.parse('2026-12-13T00:15:00-05:00');\nreturn time >= start && time < end ? $input.all() : [];"
+      }
+    }
+  ],
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveManualExecutions": true
+  },
+  "connections": {
+    "Manual review": {
+      "main": [
+        [
+          {
+            "node": "Open Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Questions": {
+      "main": [
+        [
+          {
+            "node": "Read Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Questions": {
+      "main": [
+        [
+          {
+            "node": "Open Predictions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Predictions": {
+      "main": [
+        [
+          {
+            "node": "Read Predictions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Predictions": {
+      "main": [
+        [
+          {
+            "node": "Open Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Evidence": {
+      "main": [
+        [
+          {
+            "node": "Read Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Evidence": {
+      "main": [
+        [
+          {
+            "node": "Open Outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Outcomes": {
+      "main": [
+        [
+          {
+            "node": "Read Outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Outcomes": {
+      "main": [
+        [
+          {
+            "node": "Score at 24 hours",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score at 24 hours": {
+      "main": [
+        [
+          {
+            "node": "Any new outcomes?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any new outcomes?": {
+      "main": [
+        [
+          {
+            "node": "New verified outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read saved outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New verified outcomes": {
+      "main": [
+        [
+          {
+            "node": "Insert verified outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert verified outcomes": {
+      "main": [
+        [
+          {
+            "node": "Read saved outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read saved outcomes": {
+      "main": [
+        [
+          {
+            "node": "Verify saved outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Week 1 schedule": {
+      "main": [
+        [
+          {
+            "node": "Check Week 1 dates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Week 1 dates": {
+      "main": [
+        [
+          {
+            "node": "Open Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

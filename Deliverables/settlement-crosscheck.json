@@ -1,0 +1,706 @@
+{
+  "chart_url": "https://vercel.com/api/ai/v5/gateway-model-leaderboard?groupBy=weightClass&from=2026-11-30&to=2026-12-06",
+  "chart_retrieved": "2026-12-08T04:14:21.334665+00:00",
+  "attribution": "Vercel AI Gateway, CC BY 4.0",
+  "vintage": "Historical values retrieved after settlement. One underlying share observation per day.",
+  "summary": {
+    "match": 63,
+    "disagreement": 0,
+    "unverified": 0
+  },
+  "families": [
+    {
+      "observation_day": "2026-11-30",
+      "event": "KXOPENSOURCESHARE-26DEC01",
+      "open_share_percent": "50.09778543512652",
+      "url": "https://external-api.kalshi.com/trade-api/v2/events/KXOPENSOURCESHARE-26DEC01?with_nested_markets=true",
+      "retrieved": "2026-12-08T04:14:21.557016+00:00",
+      "checks": [
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC01-T59.1",
+          "strike": "59.1",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-01T15:45:35.851375Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC01-T62.5",
+          "strike": "62.5",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-01T15:45:35.851375Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC01-T63.9",
+          "strike": "63.9",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-01T15:45:35.851375Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC01-T65.3",
+          "strike": "65.3",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-01T15:45:35.851375Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC01-T65.7",
+          "strike": "65.7",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-01T15:45:35.851375Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC01-T66.4",
+          "strike": "66.4",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-01T15:45:35.851375Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC01-T67.6",
+          "strike": "67.6",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-01T15:45:35.851375Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC01-T69.6",
+          "strike": "69.6",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-01T15:45:35.851375Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC01-T72.1",
+          "strike": "72.1",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-01T15:45:35.851375Z",
+          "status": "finalized",
+          "check": "match"
+        }
+      ]
+    },
+    {
+      "observation_day": "2026-12-01",
+      "event": "KXOPENSOURCESHARE-26DEC02",
+      "open_share_percent": "54.094778134846486",
+      "url": "https://external-api.kalshi.com/trade-api/v2/events/KXOPENSOURCESHARE-26DEC02?with_nested_markets=true",
+      "retrieved": "2026-12-08T04:14:21.556621+00:00",
+      "checks": [
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC02-T59.6",
+          "strike": "59.6",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-02T15:45:26.103509Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC02-T62.9",
+          "strike": "62.9",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-02T15:45:26.103509Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC02-T64.1",
+          "strike": "64.1",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-02T15:45:26.103509Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC02-T65.8",
+          "strike": "65.8",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-02T15:45:26.103509Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC02-T66.1",
+          "strike": "66.1",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-02T15:45:26.103509Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC02-T66.7",
+          "strike": "66.7",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-02T15:45:26.103509Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC02-T68.0",
+          "strike": "68",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-02T15:45:26.103509Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC02-T70.0",
+          "strike": "70",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-02T15:45:26.103509Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC02-T72.4",
+          "strike": "72.4",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-02T15:45:26.103509Z",
+          "status": "finalized",
+          "check": "match"
+        }
+      ]
+    },
+    {
+      "observation_day": "2026-12-02",
+      "event": "KXOPENSOURCESHARE-26DEC03",
+      "open_share_percent": "59.000769534599485",
+      "url": "https://external-api.kalshi.com/trade-api/v2/events/KXOPENSOURCESHARE-26DEC03?with_nested_markets=true",
+      "retrieved": "2026-12-08T04:14:22.836175+00:00",
+      "checks": [
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC03-T60.1",
+          "strike": "60.1",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-03T16:45:34.01925Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC03-T63.4",
+          "strike": "63.4",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-03T16:45:34.01925Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC03-T64.4",
+          "strike": "64.4",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-03T16:45:34.01925Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC03-T66.2",
+          "strike": "66.2",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-03T16:45:34.01925Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC03-T66.5",
+          "strike": "66.5",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-03T16:45:34.01925Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC03-T67.0",
+          "strike": "67",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-03T16:45:34.01925Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC03-T68.3",
+          "strike": "68.3",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-03T16:45:34.01925Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC03-T70.3",
+          "strike": "70.3",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-03T16:45:34.01925Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC03-T72.7",
+          "strike": "72.7",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-03T16:45:34.01925Z",
+          "status": "finalized",
+          "check": "match"
+        }
+      ]
+    },
+    {
+      "observation_day": "2026-12-03",
+      "event": "KXOPENSOURCESHARE-26DEC04",
+      "open_share_percent": "58.1003741281943",
+      "url": "https://external-api.kalshi.com/trade-api/v2/events/KXOPENSOURCESHARE-26DEC04?with_nested_markets=true",
+      "retrieved": "2026-12-08T04:14:22.440818+00:00",
+      "checks": [
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC04-T60.4",
+          "strike": "60.4",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-04T17:45:24.013855Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC04-T63.6",
+          "strike": "63.6",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-04T17:45:24.013855Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC04-T64.5",
+          "strike": "64.5",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-04T17:45:24.013855Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC04-T66.4",
+          "strike": "66.4",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-04T17:45:24.013855Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC04-T66.7",
+          "strike": "66.7",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-04T17:45:24.013855Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC04-T67.2",
+          "strike": "67.2",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-04T17:45:24.013855Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC04-T68.5",
+          "strike": "68.5",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-04T17:45:24.013855Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC04-T69.4",
+          "strike": "69.4",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-04T17:45:24.013855Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC04-T72.6",
+          "strike": "72.6",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-04T17:45:24.013855Z",
+          "status": "finalized",
+          "check": "match"
+        }
+      ]
+    },
+    {
+      "observation_day": "2026-12-04",
+      "event": "KXOPENSOURCESHARE-26DEC05",
+      "open_share_percent": "60.5450215703487",
+      "url": "https://external-api.kalshi.com/trade-api/v2/events/KXOPENSOURCESHARE-26DEC05?with_nested_markets=true",
+      "retrieved": "2026-12-08T04:14:22.440244+00:00",
+      "checks": [
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC05-T59.7",
+          "strike": "59.7",
+          "chart_implies": "yes",
+          "exchange_result": "yes",
+          "settlement_value_dollars": "1.0000",
+          "settled_at": "2026-12-05T16:45:44.02629Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC05-T63.0",
+          "strike": "63",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-05T16:45:44.02629Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC05-T63.9",
+          "strike": "63.9",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-05T16:45:44.02629Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC05-T65.4",
+          "strike": "65.4",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-05T16:45:44.02629Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC05-T66.0",
+          "strike": "66",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-05T16:45:44.02629Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC05-T66.3",
+          "strike": "66.3",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-05T16:45:44.02629Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC05-T67.1",
+          "strike": "67.1",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-05T16:45:44.02629Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC05-T68.4",
+          "strike": "68.4",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-05T16:45:44.02629Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC05-T71.2",
+          "strike": "71.2",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-05T16:45:44.02629Z",
+          "status": "finalized",
+          "check": "match"
+        }
+      ]
+    },
+    {
+      "observation_day": "2026-12-05",
+      "event": "KXOPENSOURCESHARE-26DEC06",
+      "open_share_percent": "61.29288463477819",
+      "url": "https://external-api.kalshi.com/trade-api/v2/events/KXOPENSOURCESHARE-26DEC06?with_nested_markets=true",
+      "retrieved": "2026-12-08T04:14:23.051479+00:00",
+      "checks": [
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC06-T54.9",
+          "strike": "54.9",
+          "chart_implies": "yes",
+          "exchange_result": "yes",
+          "settlement_value_dollars": "1.0000",
+          "settled_at": "2026-12-06T18:45:34.013062Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC06-T57.6",
+          "strike": "57.6",
+          "chart_implies": "yes",
+          "exchange_result": "yes",
+          "settlement_value_dollars": "1.0000",
+          "settled_at": "2026-12-06T18:45:34.013062Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC06-T61.2",
+          "strike": "61.2",
+          "chart_implies": "yes",
+          "exchange_result": "yes",
+          "settlement_value_dollars": "1.0000",
+          "settled_at": "2026-12-06T18:45:34.013062Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC06-T62.1",
+          "strike": "62.1",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-06T18:45:34.013062Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC06-T62.7",
+          "strike": "62.7",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-06T18:45:34.013062Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC06-T63.0",
+          "strike": "63",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-06T18:45:34.013062Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC06-T63.9",
+          "strike": "63.9",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-06T18:45:34.013062Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC06-T65.7",
+          "strike": "65.7",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-06T18:45:34.013062Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC06-T68.5",
+          "strike": "68.5",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-06T18:45:34.013062Z",
+          "status": "finalized",
+          "check": "match"
+        }
+      ]
+    },
+    {
+      "observation_day": "2026-12-06",
+      "event": "KXOPENSOURCESHARE-26DEC07",
+      "open_share_percent": "64.04148569035911",
+      "url": "https://external-api.kalshi.com/trade-api/v2/events/KXOPENSOURCESHARE-26DEC07?with_nested_markets=true",
+      "retrieved": "2026-12-08T04:14:23.051219+00:00",
+      "checks": [
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC07-T55.1",
+          "strike": "55.1",
+          "chart_implies": "yes",
+          "exchange_result": "yes",
+          "settlement_value_dollars": "1.0000",
+          "settled_at": "2026-12-07T17:45:44.01813Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC07-T58.2",
+          "strike": "58.2",
+          "chart_implies": "yes",
+          "exchange_result": "yes",
+          "settlement_value_dollars": "1.0000",
+          "settled_at": "2026-12-07T17:45:44.01813Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC07-T61.9",
+          "strike": "61.9",
+          "chart_implies": "yes",
+          "exchange_result": "yes",
+          "settlement_value_dollars": "1.0000",
+          "settled_at": "2026-12-07T17:45:44.01813Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC07-T62.7",
+          "strike": "62.7",
+          "chart_implies": "yes",
+          "exchange_result": "yes",
+          "settlement_value_dollars": "1.0000",
+          "settled_at": "2026-12-07T17:45:44.01813Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC07-T63.3",
+          "strike": "63.3",
+          "chart_implies": "yes",
+          "exchange_result": "yes",
+          "settlement_value_dollars": "1.0000",
+          "settled_at": "2026-12-07T17:45:44.01813Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC07-T63.6",
+          "strike": "63.6",
+          "chart_implies": "yes",
+          "exchange_result": "yes",
+          "settlement_value_dollars": "1.0000",
+          "settled_at": "2026-12-07T17:45:44.01813Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC07-T64.6",
+          "strike": "64.6",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-07T17:45:44.01813Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC07-T66.3",
+          "strike": "66.3",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-07T17:45:44.01813Z",
+          "status": "finalized",
+          "check": "match"
+        },
+        {
+          "ticker": "KXOPENSOURCESHARE-26DEC07-T69.1",
+          "strike": "69.1",
+          "chart_implies": "no",
+          "exchange_result": "no",
+          "settlement_value_dollars": "0.0000",
+          "settled_at": "2026-12-07T17:45:44.01813Z",
+          "status": "finalized",
+          "check": "match"
+        }
+      ]
+    }
+  ]
+}

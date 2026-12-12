@@ -1,0 +1,25 @@
+{
+  "asOf": "2026-12-08T05:29:28.964980+00:00",
+  "sourceRetrieved": "2026-12-08T05:28:38.164710+00:00",
+  "source": "References/dec8-lab-history.json",
+  "sourceSHA256": "d755bac261ac7bbec8dfded9674a27972f45b62cd9d8fd4a885a7fe60cafd58c",
+  "targetDay": "2026-12-11",
+  "originDay": "2026-12-07",
+  "method": "Add each of 28 trailing four-day percentage-point changes to the Dec 7 share. Count projections strictly above the registered Dec 6 share.",
+  "questions": {
+    "P05": {
+      "latestShare": "21.5275",
+      "frozenAnchor": "14.5067",
+      "exceedances": 26,
+      "trials": 28,
+      "probability": 0.9285714285714286
+    },
+    "P06": {
+      "latestShare": "45.3972",
+      "frozenAnchor": "41.1879",
+      "exceedances": 19,
+      "trials": 28,
+      "probability": 0.6785714285714286
+    }
+  }
+}

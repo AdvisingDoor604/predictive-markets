@@ -1,0 +1,166 @@
+{
+  "environment": "local n8n 2.50.8",
+  "runs": [
+    {
+      "id": 2,
+      "status": "success",
+      "startedAt": "2026-12-08 02:51:36.910",
+      "stoppedAt": "2026-12-08 02:51:38.721",
+      "nodes": [
+        {
+          "name": "Manual run",
+          "status": "success",
+          "items": 1
+        },
+        {
+          "name": "Open Evidence table",
+          "status": "success",
+          "items": 1
+        },
+        {
+          "name": "Select sources",
+          "status": "success",
+          "items": 3
+        },
+        {
+          "name": "Fetch public data",
+          "status": "success",
+          "items": 3
+        },
+        {
+          "name": "Validate and timestamp",
+          "status": "success",
+          "items": 6
+        },
+        {
+          "name": "Keep new observations",
+          "status": "success",
+          "items": 6
+        },
+        {
+          "name": "Save evidence",
+          "status": "success",
+          "items": 6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "status": "success",
+      "startedAt": "2026-12-08 02:51:57.064",
+      "stoppedAt": "2026-12-08 02:51:59.176",
+      "nodes": [
+        {
+          "name": "Manual run",
+          "status": "success",
+          "items": 1
+        },
+        {
+          "name": "Open Evidence table",
+          "status": "success",
+          "items": 1
+        },
+        {
+          "name": "Select sources",
+          "status": "success",
+          "items": 3
+        },
+        {
+          "name": "Fetch public data",
+          "status": "success",
+          "items": 3
+        },
+        {
+          "name": "Validate and timestamp",
+          "status": "success",
+          "items": 6
+        },
+        {
+          "name": "Keep new observations",
+          "status": "success",
+          "items": 0
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": 3,
+      "evidenceId": "[\"Kalshi thresholds\",\"P01\",\"2026-12-08T02\",\"YES bid/ask in USD at retrieval\",{\"ticker\":\"KXOPENSOURCESHARE-26DEC11-T55.4\",\"bid\":\"0.6900\",\"ask\":\"0.7600\",\"rule\":\"If the Open vs. Closed Token Volume (open weights share) for Dec 10, 2026 is above 55.4%, then the market resolves to Yes.\"}]",
+      "question": "P01",
+      "source": "Kalshi thresholds",
+      "url": "https://external-api.kalshi.com/trade-api/v2/events/KXOPENSOURCESHARE-26DEC11?with_nested_markets=true",
+      "observed": "2026-12-08T02:51:38.643Z",
+      "retrieved": "2026-12-08T02:51:38.643Z",
+      "fact": "YES bid/ask in USD at retrieval",
+      "value": "{\"ticker\":\"KXOPENSOURCESHARE-26DEC11-T55.4\",\"bid\":\"0.6900\",\"ask\":\"0.7600\",\"rule\":\"If the Open vs. Closed Token Volume (open weights share) for Dec 10, 2026 is above 55.4%, then the market resolves to Yes.\"}",
+      "createdAt": "2026-12-08 02:51:38.689",
+      "updatedAt": "2026-12-08 02:51:38.689"
+    },
+    {
+      "id": 4,
+      "evidenceId": "[\"Kalshi thresholds\",\"P02\",\"2026-12-08T02\",\"YES bid/ask in USD at retrieval\",{\"ticker\":\"KXOPENSOURCESHARE-26DEC11-T59.4\",\"bid\":\"0.4600\",\"ask\":\"0.5500\",\"rule\":\"If the Open vs. Closed Token Volume (open weights share) for Dec 10, 2026 is above 59.4%, then the market resolves to Yes.\"}]",
+      "question": "P02",
+      "source": "Kalshi thresholds",
+      "url": "https://external-api.kalshi.com/trade-api/v2/events/KXOPENSOURCESHARE-26DEC11?with_nested_markets=true",
+      "observed": "2026-12-08T02:51:38.643Z",
+      "retrieved": "2026-12-08T02:51:38.643Z",
+      "fact": "YES bid/ask in USD at retrieval",
+      "value": "{\"ticker\":\"KXOPENSOURCESHARE-26DEC11-T59.4\",\"bid\":\"0.4600\",\"ask\":\"0.5500\",\"rule\":\"If the Open vs. Closed Token Volume (open weights share) for Dec 10, 2026 is above 59.4%, then the market resolves to Yes.\"}",
+      "createdAt": "2026-12-08 02:51:38.708",
+      "updatedAt": "2026-12-08 02:51:38.708"
+    },
+    {
+      "id": 5,
+      "evidenceId": "[\"Kalshi thresholds\",\"P03\",\"2026-12-08T02\",\"YES bid/ask in USD at retrieval\",{\"ticker\":\"KXOPENSOURCESHARE-26DEC11-T62.7\",\"bid\":\"0.2700\",\"ask\":\"0.3700\",\"rule\":\"If the Open vs. Closed Token Volume (open weights share) for Dec 10, 2026 is above 62.7%, then the market resolves to Yes.\"}]",
+      "question": "P03",
+      "source": "Kalshi thresholds",
+      "url": "https://external-api.kalshi.com/trade-api/v2/events/KXOPENSOURCESHARE-26DEC11?with_nested_markets=true",
+      "observed": "2026-12-08T02:51:38.643Z",
+      "retrieved": "2026-12-08T02:51:38.643Z",
+      "fact": "YES bid/ask in USD at retrieval",
+      "value": "{\"ticker\":\"KXOPENSOURCESHARE-26DEC11-T62.7\",\"bid\":\"0.2700\",\"ask\":\"0.3700\",\"rule\":\"If the Open vs. Closed Token Volume (open weights share) for Dec 10, 2026 is above 62.7%, then the market resolves to Yes.\"}",
+      "createdAt": "2026-12-08 02:51:38.714",
+      "updatedAt": "2026-12-08 02:51:38.714"
+    },
+    {
+      "id": 6,
+      "evidenceId": "[\"Kalshi video\",\"P04\",\"2026-12-08T02\",\"YES bid/ask in USD at retrieval\",{\"ticker\":\"KXVIDEOAI-26DEC11-ALIB\",\"bid\":\"0.1700\",\"ask\":\"0.2300\",\"rule\":\"If Alibaba is the #1 model on Artificial Analysis Text to Video Leaderboard (With Audio) on Dec 11, 2026 at 10:00am ET, then the market resolves to Yes.\"}]",
+      "question": "P04",
+      "source": "Kalshi video",
+      "url": "https://external-api.kalshi.com/trade-api/v2/events/KXVIDEOAI-26DEC11?with_nested_markets=true",
+      "observed": "2026-12-08T02:51:38.643Z",
+      "retrieved": "2026-12-08T02:51:38.643Z",
+      "fact": "YES bid/ask in USD at retrieval",
+      "value": "{\"ticker\":\"KXVIDEOAI-26DEC11-ALIB\",\"bid\":\"0.1700\",\"ask\":\"0.2300\",\"rule\":\"If Alibaba is the #1 model on Artificial Analysis Text to Video Leaderboard (With Audio) on Dec 11, 2026 at 10:00am ET, then the market resolves to Yes.\"}",
+      "createdAt": "2026-12-08 02:51:38.719",
+      "updatedAt": "2026-12-08 02:51:38.719"
+    },
+    {
+      "id": 1,
+      "evidenceId": "[\"Vercel\",\"P05\",\"2026-12-06\",\"openai requests share (%)\",14.5067]",
+      "question": "P05",
+      "source": "Vercel",
+      "url": "https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-12-06&to=2026-12-06",
+      "observed": "2026-12-06",
+      "retrieved": "2026-12-08T02:51:38.642Z",
+      "fact": "openai requests share (%)",
+      "value": "14.5067",
+      "createdAt": "2026-12-08 02:51:38.677",
+      "updatedAt": "2026-12-08 02:51:38.677"
+    },
+    {
+      "id": 2,
+      "evidenceId": "[\"Vercel\",\"P06\",\"2026-12-06\",\"anthropic spend share (%)\",41.1879]",
+      "question": "P06",
+      "source": "Vercel",
+      "url": "https://vercel.com/api/ai/leaderboard-export?dataset=labs&from=2026-12-06&to=2026-12-06",
+      "observed": "2026-12-06",
+      "retrieved": "2026-12-08T02:51:38.642Z",
+      "fact": "anthropic spend share (%)",
+      "value": "41.1879",
+      "createdAt": "2026-12-08 02:51:38.683",
+      "updatedAt": "2026-12-08 02:51:38.683"
+    }
+  ]
+}
